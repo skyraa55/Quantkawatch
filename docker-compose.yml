@@ -1,0 +1,139 @@
+services:
+  kong-db:
+    image: postgres:16-alpine
+    container_name: quantzen-kong-db
+    environment:
+      POSTGRES_USER: kong
+      POSTGRES_DB: kong
+      POSTGRES_PASSWORD: kong
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kong -d kong"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  kong-migrations:
+    image: kong:3.7
+    container_name: quantzen-kong-migrations
+    command: /bin/sh -c "kong migrations bootstrap || kong migrations up"
+    restart: "no"
+    environment:
+      KONG_DATABASE: postgres
+      KONG_PG_HOST: kong-db
+      KONG_PG_USER: kong
+      KONG_PG_PASSWORD: kong
+      KONG_PASSWORD: kong
+    depends_on:
+      kong-db:
+        condition: service_healthy
+
+  kong:
+    image: kong:3.7
+    container_name: quantzen-kong
+    environment:
+      KONG_DATABASE: postgres
+      KONG_PG_HOST: kong-db
+      KONG_PG_USER: kong
+      KONG_PG_PASSWORD: kong
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+      KONG_PLUGINS: bundled,quantzen-enforcer
+      KONG_LUA_PACKAGE_PATH: /opt/quantzen/?.lua;;
+    volumes:
+      - ./kong/custom-plugins:/opt/quantzen:ro
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+    depends_on:
+      kong-db:
+        condition: service_healthy
+      kong-migrations:
+        condition: service_completed_successfully
+      quantzen-middleware:
+        condition: service_started
+      payment-service:
+        condition: service_started
+
+  redis:
+    image: redis:7-alpine
+    container_name: quantzen-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: apps/payment-service/Dockerfile
+    container_name: quantzen-payment-service
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PAYMENT_SERVICE_PORT: 4010
+      QUANTZEN_MIDDLEWARE_URL: http://quantzen-middleware:4001
+      QZ_INTERNAL_ENFORCEMENT_TOKEN: ${QZ_INTERNAL_ENFORCEMENT_TOKEN}
+    ports:
+      - "4010:4010"
+    depends_on:
+      - redis
+
+  quantzen-middleware:
+    build:
+      context: .
+      dockerfile: apps/quantzen-middleware/Dockerfile
+    container_name: quantzen-middleware
+    environment:
+      NODE_ENV: development
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MIDDLEWARE_PORT: 4001
+      PAYMENT_SERVICE_URL: http://payment-service:4010
+      REDIS_URL: ${REDIS_URL}
+      QZ_LOCAL_SIGNING_SECRET: ${QZ_LOCAL_SIGNING_SECRET}
+      QZ_ADMIN_API_KEY: ${QZ_ADMIN_API_KEY}
+      QZ_INTERNAL_ENFORCEMENT_TOKEN: ${QZ_INTERNAL_ENFORCEMENT_TOKEN}
+      QZ_TIMESTAMP_SKEW_MS: ${QZ_TIMESTAMP_SKEW_MS:-5000}
+      QZ_NONCE_TTL_SECONDS: ${QZ_NONCE_TTL_SECONDS:-30}
+      QZ_DEMO_MODE: ${QZ_DEMO_MODE:-true}
+      QZ_ENVIRONMENT: ${QZ_ENVIRONMENT:-local}
+      QZ_POLICY_CONFIG_PATH: /app/config/policies.json
+      QZ_POLICY_HISTORY_PATH: /app/config/policy-history.json
+      QZ_SERVICE_REGISTRY_PATH: /app/config/services.json
+      QZ_KEY_REGISTRY_PATH: /app/config/key-registry.json
+      QZ_IDENTITY_REGISTRY_PATH: /app/config/identities.json
+      QZ_DEVICE_REGISTRY_PATH: /app/config/devices.json
+      QZ_RSA_PRIVATE_KEY_PATH: /app/config/keys/rsa-private.pem
+      QZ_RSA_PUBLIC_KEY_PATH: /app/config/keys/rsa-public.pem
+      QZ_ML_DSA_ENABLED: ${QZ_ML_DSA_ENABLED:-true}
+      QZ_ML_DSA_SEED_B64URL: ${QZ_ML_DSA_SEED_B64URL:-}
+    ports:
+      - "4001:4001"
+    volumes:
+      - ./config:/app/config
+    depends_on:
+      - redis
+      - payment-service
+
+  api-gateway:
+    image: nginx:1.27-alpine
+    container_name: quantzen-api-gateway
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./apps/gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - quantzen-middleware
+
+  control-plane-ui:
+    build:
+      context: .
+      dockerfile: apps/control-plane-ui/Dockerfile
+    container_name: quantzen-control-plane-ui
+    environment:
+      VITE_QZ_API_BASE: http://localhost:8080
+      VITE_QZ_ADMIN_API_KEY: ${QZ_ADMIN_API_KEY}
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api-gateway
