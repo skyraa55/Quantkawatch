@@ -1,8 +1,8 @@
-# QuantZen Phase 4 (Gateway-Native Enforcement with Kong)
+# QuantZen SDK (Gateway-Native Enforcement with Kong)
 
 QuantZen is a transaction-integrity control layer that sits between a gateway and backend banking APIs. It augments existing TLS/IAM/core banking flows with cryptographic payload binding, replay protection, policy enforcement, and auditability.
 
-## What Is Implemented
+## Implementation Details
 
 - Gateway -> Middleware -> Payment Service flow (backward compatible)
 - Protected routes:
@@ -47,7 +47,7 @@ QuantZen is a transaction-integrity control layer that sits between a gateway an
   - Policy Editor
 - Kong plugin data plane (`quantzen-enforcer`) calling internal enforcement boundary
 - Kong-ready enforcement boundary:
-  - [`enforcement-engine.ts`](/home/canna/Desktop/2026/zenith/quantzen/apps/quantzen-middleware/src/core/enforcement-engine.ts)
+  - [`enforcement-engine.ts`](quantzen/apps/quantzen-middleware/src/core/enforcement-engine.ts)
 
 ## Architecture
 
@@ -213,20 +213,3 @@ Startup/runtime failures are explicit and actionable:
 }
 ```
 
-## Notes and Gaps
-
-- `hmac-sha256` and `rsa` are real local implementations.
-- `ml-dsa` is local-demo grade (library-backed, deterministic seed model), not production HSM lifecycle.
-- TPM device identity is local-demo software-emulated metadata binding (not hardware remote attestation).
-- Hybrid semantics are strict: if required components are configured, all must be present and valid; no silent downgrade.
-- Audit storage is currently in-memory (resets on middleware restart).
-- Kong plugin is local-first in this phase; production hardening for secrets/mTLS/HA remains.
-- Identity/session/device binding is structural and local-demo: registry-backed authorization context is cryptographically bound in signed payloads, but this is not a full IAM stack.
-- Authorization receipt proof is local-demo RSA and is not a legal non-repudiation artifact.
-
-## Extra Docs
-
-- RBI demo guide: [README_RBI_DEMO.md](/home/canna/Desktop/2026/zenith/quantzen/README_RBI_DEMO.md)
-- Architecture notes: [docs/architecture.md](/home/canna/Desktop/2026/zenith/quantzen/docs/architecture.md)
-- Crypto provider notes: [docs/crypto-providers.md](/home/canna/Desktop/2026/zenith/quantzen/docs/crypto-providers.md)
-- Multi-channel notes: [docs/multi-channel-architecture.md](/home/canna/Desktop/2026/zenith/quantzen/docs/multi-channel-architecture.md)
