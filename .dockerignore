@@ -1,7 +1,0 @@
-node_modules
-.git
-.gitignore
-pnpm-debug.log
-**/node_modules
-**/dist
-**/.DS_Store
