@@ -1,0 +1,131 @@
+import { apiClient } from '../client';
+
+function toActionResult(envelope, fallbackMessage) {
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || fallbackMessage };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function loginAdapter(identifier, password) {
+  const envelope = await apiClient.post('/api/v1/auth/login', { identifier, password });
+  return toActionResult(envelope, 'Login failed');
+}
+
+export async function registerAdapter(formData) {
+  const envelope = await apiClient.post('/api/v1/auth/register', {
+    fullName: formData.fullName,
+    email: formData.email,
+    mobile: formData.mobile,
+    password: formData.password,
+  });
+  return toActionResult(envelope, 'Registration failed');
+}
+
+export async function bootstrapAdapter(customerId) {
+  const envelope = await apiClient.get(`/api/v1/bootstrap?customerId=${encodeURIComponent(customerId)}`);
+  return toActionResult(envelope, 'Failed to load account context');
+}
+
+export async function transactionsAdapter(customerId) {
+  const envelope = await apiClient.get(`/api/v1/transactions?customerId=${encodeURIComponent(customerId)}`);
+  return toActionResult(envelope, 'Failed to load transactions');
+}
+
+export async function monitorTransactionsAdapter() {
+  const envelope = await apiClient.get('/api/v1/monitor/transactions');
+  return toActionResult(envelope, 'Failed to load monitor transactions');
+}
+
+export async function monitorReportAdapter() {
+  const envelope = await apiClient.get('/api/v1/monitor/report');
+  return toActionResult(envelope, 'Failed to load monitor report');
+}
+
+export async function transactionDetailAdapter(transactionId) {
+  const envelope = await apiClient.get(`/api/v1/transactions/${encodeURIComponent(transactionId)}`);
+  return toActionResult(envelope, 'Failed to load transaction detail');
+}
+
+export async function receiptAdapter(transactionId) {
+  const envelope = await apiClient.get(`/api/v1/receipts/${encodeURIComponent(transactionId)}`);
+  return toActionResult(envelope, 'Failed to load receipt');
+}
+
+export async function addBeneficiaryAdapter(customerId, beneficiary) {
+  const envelope = await apiClient.post('/api/v1/beneficiaries', {
+    customerId,
+    beneficiary,
+  });
+  return toActionResult(envelope, 'Failed to add beneficiary');
+}
+
+export async function transferAdapter(customerId, transfer) {
+  const envelope = await apiClient.post('/api/v1/payments/transfer', {
+    customerId,
+    recipient: transfer.recipient,
+    amount: transfer.amount,
+    method: transfer.method,
+    remarks: transfer.remarks,
+    upiId: transfer.upiId,
+    payeeName: transfer.payeeName,
+  });
+  return toActionResult(envelope, 'Transfer failed');
+}
+
+export async function upiStatusAdapter(transactionId) {
+  const envelope = await apiClient.get(`/api/upi/status/${encodeURIComponent(transactionId)}`);
+  return toActionResult(envelope, 'Failed to fetch UPI status');
+}
+
+export async function payBillAdapter(customerId, bill) {
+  const envelope = await apiClient.post('/api/v1/bills/pay', {
+    customerId,
+    billerName: bill.billerName,
+    amount: bill.amount,
+    category: bill.category,
+    dueDate: bill.dueDate,
+  });
+  return toActionResult(envelope, 'Bill payment failed');
+}
+
+export async function payCreditCardAdapter(customerId, amount) {
+  const envelope = await apiClient.post('/api/v1/cards/pay', {
+    customerId,
+    amount,
+  });
+  return toActionResult(envelope, 'Card payment failed');
+}
+
+export async function payDebitCardAdapter(customerId, amount, note = '') {
+  const envelope = await apiClient.post('/api/v1/cards/debit/pay', {
+    customerId,
+    amount,
+    note,
+  });
+  return toActionResult(envelope, 'Debit card payment failed');
+}
+
+export async function cardSettingsAdapter(customerId, payload) {
+  const envelope = await apiClient.patch('/api/v1/cards/settings', {
+    customerId,
+    ...payload,
+  });
+  return toActionResult(envelope, 'Failed to update card settings');
+}
+
+export async function updateProfileAdapter(customerId, profile) {
+  const envelope = await apiClient.patch('/api/v1/profile', {
+    customerId,
+    ...profile,
+  });
+  return toActionResult(envelope, 'Failed to update profile');
+}
+
+export async function updateSecurityAdapter(customerId, security) {
+  const envelope = await apiClient.patch('/api/v1/security', {
+    customerId,
+    ...security,
+  });
+  return toActionResult(envelope, 'Failed to update security preferences');
+}
