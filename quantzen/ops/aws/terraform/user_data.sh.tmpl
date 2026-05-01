@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+AWS_REGION="${aws_region}"
+APP_DIR="/opt/quantzen/app"
+ENV_FILE="/opt/quantzen/.env.production"
+ENV_SSM_PARAMETER="${env_ssm_parameter}"
+CONFIG_S3_URI="${config_s3_uri}"
+
+if command -v dnf >/dev/null 2>&1; then
+  dnf update -y
+  dnf install -y docker jq awscli
+elif command -v yum >/dev/null 2>&1; then
+  yum update -y
+  amazon-linux-extras install docker -y || true
+  yum install -y docker jq awscli
+fi
+
+systemctl enable docker
+systemctl start docker
+
+mkdir -p /opt/quantzen /opt/quantzen/config
+if [[ ! -f "${APP_DIR}/docker-compose.prod.yml" ]]; then
+  echo "[quantzen-bootstrap] Missing ${APP_DIR}/docker-compose.prod.yml. Bake deployment manifests into the AMI before launch."
+  exit 1
+fi
+
+aws ssm get-parameter --name "${ENV_SSM_PARAMETER}" --with-decryption --region "${AWS_REGION}" --query 'Parameter.Value' --output text > "${ENV_FILE}"
+chmod 600 "${ENV_FILE}"
+
+if [[ -n "${CONFIG_S3_URI}" ]]; then
+  aws s3 cp "${CONFIG_S3_URI}" /opt/quantzen/config --recursive --region "${AWS_REGION}"
+fi
+
+MIDDLEWARE_IMAGE=$(grep '^MIDDLEWARE_IMAGE=' "${ENV_FILE}" | head -n1 | cut -d'=' -f2- || true)
+if [[ -n "${MIDDLEWARE_IMAGE}" ]]; then
+  REGISTRY=$(echo "${MIDDLEWARE_IMAGE}" | awk -F/ '{print $1}')
+  aws ecr get-login-password --region "${AWS_REGION}" | docker login --username AWS --password-stdin "${REGISTRY}"
+fi
+
+docker compose --env-file "${ENV_FILE}" -f "${APP_DIR}/docker-compose.prod.yml" pull
+docker compose --env-file "${ENV_FILE}" -f "${APP_DIR}/docker-compose.prod.yml" up -d

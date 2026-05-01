@@ -1,0 +1,338 @@
+{
+  "generated_at": "2026-04-13",
+  "frontend_source_root": "apps/frontend_new/frontend",
+  "discovery_method": "Static source scan of adapter + store action contracts",
+  "response_envelope_required": {
+    "success": "boolean",
+    "data": "any | null",
+    "error": "string | null",
+    "code": "string",
+    "request_id": "string"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:11",
+        "src/store/bankStore.js:95"
+      ],
+      "payload": {
+        "identifier": "string (customerId or email)",
+        "password": "string"
+      },
+      "expected_data": {
+        "customerId": "string"
+      },
+      "frontend_action_result": {
+        "ok": "boolean",
+        "message": "string (on failure)"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:16",
+        "src/store/bankStore.js:112"
+      ],
+      "payload": {
+        "fullName": "string",
+        "email": "string",
+        "mobile": "string",
+        "password": "string"
+      },
+      "expected_data": {
+        "customerId": "string"
+      },
+      "frontend_action_result": {
+        "ok": "boolean",
+        "data.customerId": "string"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bootstrap?customerId=:id",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:26",
+        "src/store/bankStore.js:103",
+        "src/store/bankStore.js:123"
+      ],
+      "payload": null,
+      "expected_data": {
+        "user": {
+          "customerId": "string",
+          "fullName": "string",
+          "email": "string",
+          "mobile": "string",
+          "accountNumber": "string",
+          "branch": "string",
+          "lastLoginAt": "ISO timestamp"
+        },
+        "balance": "number",
+        "beneficiaries": "array",
+        "transactions": "array",
+        "creditCard": "object",
+        "security": "object",
+        "devices": "array",
+        "billers": "array"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transactions?customerId=:id",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:31"
+      ],
+      "payload": null,
+      "expected_data": {
+        "transactions": "array"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/beneficiaries",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:36",
+        "src/store/bankStore.js:151"
+      ],
+      "payload": {
+        "customerId": "string",
+        "beneficiary": {
+          "name": "string",
+          "bank": "string",
+          "accountNo": "string",
+          "ifsc": "string",
+          "upiId": "string?"
+        }
+      },
+      "expected_data": {
+        "id": "string",
+        "name": "string",
+        "bank": "string",
+        "accountNo": "string",
+        "ifsc": "string",
+        "upiId": "string?"
+      },
+      "frontend_action_result": {
+        "ok": "boolean",
+        "data": "beneficiary object"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/transactions",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts",
+        "src/pages/TransactionsPage.jsx"
+      ],
+      "payload": null,
+      "expected_data": {
+        "logs": "array",
+        "stats": "object"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/report",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts",
+        "src/pages/TransactionsPage.jsx"
+      ],
+      "payload": null,
+      "expected_data": {
+        "summary": "object"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transactions/:id",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts",
+        "src/pages/TransactionsPage.jsx"
+      ],
+      "payload": null,
+      "expected_data": {
+        "audit_record": "object"
+      },
+      "notes": [
+        "The compatibility route accepts either audit log id or transaction_id."
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/receipts/:transactionId",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts",
+        "src/pages/TransactionsPage.jsx"
+      ],
+      "payload": null,
+      "expected_data": {
+        "receipt": "object"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/transfer",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:44",
+        "src/store/bankStore.js:256"
+      ],
+      "payload": {
+        "customerId": "string",
+        "recipient": "string",
+        "amount": "number",
+        "method": "UPI | NETBANKING | IMPS | NEFT | RTGS",
+        "remarks": "string",
+        "upiId": "string? (UPI only)",
+        "payeeName": "string? (UPI only)"
+      },
+      "expected_data": {
+        "reference": "string",
+        "beneficiary": "string",
+        "amount": "number",
+        "method": "string",
+        "newBalance": "number",
+        "remarks": "string",
+        "transactionId": "string?",
+        "upiStatus": "PENDING | SUCCESS | FAILED (UPI only)",
+        "providerName": "string? (UPI only)",
+        "providerReference": "string? (UPI only)",
+        "providerPaymentId": "string? (UPI only)",
+        "paymentUrl": "string? (UPI only)"
+      },
+      "frontend_action_result": {
+        "ok": "boolean",
+        "message": "string (on failure)",
+        "data": "payment receipt"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/upi/status/:transactionId",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts",
+        "src/store/bankStore.js",
+        "src/pages/PayPage.jsx"
+      ],
+      "payload": null,
+      "expected_data": {
+        "transaction_id": "string",
+        "status": "PENDING | SUCCESS | FAILED",
+        "provider_name": "string?",
+        "provider_reference": "string?",
+        "provider_payment_id": "string?",
+        "payment_url": "string?"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bills/pay",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:55",
+        "src/store/bankStore.js:336"
+      ],
+      "payload": {
+        "customerId": "string",
+        "billerName": "string",
+        "amount": "number",
+        "category": "string",
+        "dueDate": "YYYY-MM-DD"
+      },
+      "expected_data": {
+        "reference": "string",
+        "beneficiary": "string",
+        "amount": "number",
+        "method": "BILLPAY",
+        "newBalance": "number"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cards/pay",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:66",
+        "src/store/bankStore.js:391"
+      ],
+      "payload": {
+        "customerId": "string",
+        "amount": "number"
+      },
+      "expected_data": {
+        "reference": "string",
+        "paymentAmount": "number",
+        "newOutstanding": "number",
+        "newMinDue": "number",
+        "newBalance": "number"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cards/debit/pay",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts",
+        "src/store/bankStore.js"
+      ],
+      "payload": {
+        "customerId": "string",
+        "amount": "number",
+        "note": "string?"
+      },
+      "expected_data": {
+        "reference": "string",
+        "paymentAmount": "number",
+        "newBalance": "number"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/cards/settings",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:74",
+        "src/store/bankStore.js:209",
+        "src/store/bankStore.js:231"
+      ],
+      "payload": {
+        "customerId": "string",
+        "dailyLimit": "number?",
+        "frozen": "boolean?"
+      },
+      "expected_data": {
+        "creditCard": "object"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/profile",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:82",
+        "src/store/bankStore.js:169"
+      ],
+      "payload": {
+        "customerId": "string",
+        "fullName": "string?",
+        "email": "string?",
+        "mobile": "string?"
+      },
+      "expected_data": {
+        "user": "object"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/security",
+      "called_from": [
+        "src/api/adapters/frontendCompat.ts:90",
+        "src/store/bankStore.js:189"
+      ],
+      "payload": {
+        "customerId": "string",
+        "twoFactorEnabled": "boolean?",
+        "passwordUpdatedAt": "ISO timestamp?"
+      },
+      "expected_data": {
+        "security": "object"
+      }
+    }
+  ]
+}

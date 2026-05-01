@@ -1,0 +1,1576 @@
+[
+  {
+    "id": "635d30f7-1258-4f75-b93a-eb5998c0465e",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T11:33:12.669Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "f752dd3d-2471-4771-ab1c-37ef791abc2e",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "70d1c982-027e-4fb7-91db-d4792b1d0329",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T11:33:11.606Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "091ec15d-7683-4d00-bcf1-770616cfd5cb",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "091ec15d-7683-4d00-bcf1-770616cfd5cb",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T11:33:09.816Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "e25e6ac6-f975-4d5c-90c5-d26a576f42bb",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "e0942a80-5c4d-481f-baf6-02febc62671d",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T11:33:09.232Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "e25e6ac6-f975-4d5c-90c5-d26a576f42bb",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "f752dd3d-2471-4771-ab1c-37ef791abc2e",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T11:33:08.586Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "e25e6ac6-f975-4d5c-90c5-d26a576f42bb",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "e25e6ac6-f975-4d5c-90c5-d26a576f42bb",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T11:33:07.625Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "d0b48c94-0f68-4607-8ec2-596ad868451b",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "d0b48c94-0f68-4607-8ec2-596ad868451b",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T06:09:49.571Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "a52796b1-3f6e-4197-8e51-fc2aebefdad7",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "a52796b1-3f6e-4197-8e51-fc2aebefdad7",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T06:09:46.360Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "30d73273-3cbf-460a-a82b-5e660685114b",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "8f89e53d-0f38-4b60-9dbe-4dd24117994f",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-20T06:09:43.547Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "f316a519-31db-4d6e-a053-81308d931f9c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "99a72689-0412-42a4-ba49-63704cc82eac",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:56.985Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "6ce60511-5774-4eaa-95d9-90a40c785d38",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:54.184Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "781e7bfe-3ed6-4219-bbf7-ae6cec377386",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "f316a519-31db-4d6e-a053-81308d931f9c",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:53.035Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "781e7bfe-3ed6-4219-bbf7-ae6cec377386",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "7ba52fe9-2dc0-488f-9b7f-a98339ca5759",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:52.295Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "781e7bfe-3ed6-4219-bbf7-ae6cec377386",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "810ee065-93e0-4a71-8cc8-c442be3c5815",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:51.543Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "781e7bfe-3ed6-4219-bbf7-ae6cec377386",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "7874e6ba-a6e0-4d5f-8a48-3913cf08825c",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:50.319Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "781e7bfe-3ed6-4219-bbf7-ae6cec377386",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "30d73273-3cbf-460a-a82b-5e660685114b",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:49.557Z",
+    "previous_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "781e7bfe-3ed6-4219-bbf7-ae6cec377386",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "9a66f20c-629a-433a-8cdd-2a8107b8982d",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:43.044Z",
+    "previous_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "new_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "rollback_from_id": "16bbd38b-cd64-442a-889d-fd1d62aea16c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {
+        "netbanking": {
+          "version": "1.0.0",
+          "signature_required_for_all_transactions": false,
+          "rules": [],
+          "controls": {
+            "channel": "netbanking",
+            "required_profile": "netbanking-transfer-v1",
+            "enforcement_mode": "enforce",
+            "allowed_algorithms": [
+              "ml-dsa",
+              "hybrid"
+            ],
+            "require_pqc": true,
+            "require_signed_request": true,
+            "require_user_context": true,
+            "require_session_context": true,
+            "require_device_context": true,
+            "require_step_up_for_amount_over": 5000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fb10df45-7407-47b7-b709-5d5d0ffeaa24",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:42.137Z",
+    "previous_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "new_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "rollback_from_id": "16bbd38b-cd64-442a-889d-fd1d62aea16c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {
+        "netbanking": {
+          "version": "1.0.0",
+          "signature_required_for_all_transactions": false,
+          "rules": [],
+          "controls": {
+            "channel": "netbanking",
+            "required_profile": "netbanking-transfer-v1",
+            "enforcement_mode": "enforce",
+            "allowed_algorithms": [
+              "ml-dsa",
+              "hybrid"
+            ],
+            "require_pqc": true,
+            "require_signed_request": true,
+            "require_user_context": true,
+            "require_session_context": true,
+            "require_device_context": true,
+            "require_step_up_for_amount_over": 5000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "04aa2a2f-7a5e-4a8f-87be-2832b1162eeb",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:40.921Z",
+    "previous_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "new_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "rollback_from_id": "16bbd38b-cd64-442a-889d-fd1d62aea16c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {
+        "netbanking": {
+          "version": "1.0.0",
+          "signature_required_for_all_transactions": false,
+          "rules": [],
+          "controls": {
+            "channel": "netbanking",
+            "required_profile": "netbanking-transfer-v1",
+            "enforcement_mode": "enforce",
+            "allowed_algorithms": [
+              "ml-dsa",
+              "hybrid"
+            ],
+            "require_pqc": true,
+            "require_signed_request": true,
+            "require_user_context": true,
+            "require_session_context": true,
+            "require_device_context": true,
+            "require_step_up_for_amount_over": 5000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "e6e1da3f-b936-4f22-9123-63385514d18c",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:40.199Z",
+    "previous_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "new_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "rollback_from_id": "16bbd38b-cd64-442a-889d-fd1d62aea16c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {
+        "netbanking": {
+          "version": "1.0.0",
+          "signature_required_for_all_transactions": false,
+          "rules": [],
+          "controls": {
+            "channel": "netbanking",
+            "required_profile": "netbanking-transfer-v1",
+            "enforcement_mode": "enforce",
+            "allowed_algorithms": [
+              "ml-dsa",
+              "hybrid"
+            ],
+            "require_pqc": true,
+            "require_signed_request": true,
+            "require_user_context": true,
+            "require_session_context": true,
+            "require_device_context": true,
+            "require_step_up_for_amount_over": 5000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "5b69675a-93ea-4887-b92c-d4247211566e",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:39.270Z",
+    "previous_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "new_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "rollback_from_id": "16bbd38b-cd64-442a-889d-fd1d62aea16c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {
+        "netbanking": {
+          "version": "1.0.0",
+          "signature_required_for_all_transactions": false,
+          "rules": [],
+          "controls": {
+            "channel": "netbanking",
+            "required_profile": "netbanking-transfer-v1",
+            "enforcement_mode": "enforce",
+            "allowed_algorithms": [
+              "ml-dsa",
+              "hybrid"
+            ],
+            "require_pqc": true,
+            "require_signed_request": true,
+            "require_user_context": true,
+            "require_session_context": true,
+            "require_device_context": true,
+            "require_step_up_for_amount_over": 5000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bdbd5d0e-afc4-4cb0-9698-b8480da9a87c",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T11:06:35.204Z",
+    "previous_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "new_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "rollback_from_id": "16bbd38b-cd64-442a-889d-fd1d62aea16c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {
+        "netbanking": {
+          "version": "1.0.0",
+          "signature_required_for_all_transactions": false,
+          "rules": [],
+          "controls": {
+            "channel": "netbanking",
+            "required_profile": "netbanking-transfer-v1",
+            "enforcement_mode": "enforce",
+            "allowed_algorithms": [
+              "ml-dsa",
+              "hybrid"
+            ],
+            "require_pqc": true,
+            "require_signed_request": true,
+            "require_user_context": true,
+            "require_session_context": true,
+            "require_device_context": true,
+            "require_step_up_for_amount_over": 5000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "16bbd38b-cd64-442a-889d-fd1d62aea16c",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T07:17:45.315Z",
+    "previous_hash": "931b392e3c5c9ae55532c325b386dc443843c1e5eaf3c6d8036c31fe04785b5c",
+    "new_hash": "26dc05a53a6fef0c51dd51883244f048f027fc20623d45a861faa30543e4cb8c",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {
+        "netbanking": {
+          "version": "1.0.0",
+          "signature_required_for_all_transactions": false,
+          "rules": [],
+          "controls": {
+            "channel": "netbanking",
+            "required_profile": "netbanking-transfer-v1",
+            "enforcement_mode": "enforce",
+            "allowed_algorithms": [
+              "ml-dsa",
+              "hybrid"
+            ],
+            "require_pqc": true,
+            "require_signed_request": true,
+            "require_user_context": true,
+            "require_session_context": true,
+            "require_device_context": true,
+            "require_step_up_for_amount_over": 5000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "781e7bfe-3ed6-4219-bbf7-ae6cec377386",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:25.996Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "74478848-6ca8-4442-803d-de4d6a095dd0",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:25.228Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "f91d6e20-34c2-4b96-9c1a-ae90ed9299b1",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:23.705Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "424b4dbd-5e65-467a-bbfd-1ffafaae97fe",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:22.976Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "25817cbd-05df-456f-9e02-a0cba05d82a7",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:22.214Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "70c7cbe2-8317-4280-9d0e-dfc9682b94aa",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:20.902Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "6e241a7b-d4e5-4cf4-9db9-9a149b81ff2d",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:18.683Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "bf83b725-7ff0-467f-9795-08483c98d62f",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:17.898Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "87af8433-2460-48cd-9cf3-f8c15726ba7b",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:17.038Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "5385496d-a1f8-45f8-834f-984245f193e4",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:16.197Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "77ba8299-68ac-429e-ac51-5a4ffac497e8",
+    "actor": "admin_api_key",
+    "source": "policy_rollback_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:13:13.931Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "rollback_from_id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "1c3a2eaf-535c-4353-9915-76952ce55afd",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:10:50.381Z",
+    "previous_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "30e4815c-ede7-494a-afe3-6f429132c1d3",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-04-19T06:10:49.249Z",
+    "previous_hash": "fdadf8a80346155ce51830cc642188a75cd61d156a9b67ec6a7b4fcd5421bc4e",
+    "new_hash": "4a5a166271c8612800500fb36e34fc37e02b2f7f37bd6adc0df86cd1bcd98672",
+    "policy_snapshot": {
+      "config": {
+        "version": "1.0.3",
+        "signature_required_for_all_transactions": true,
+        "rules": [],
+        "controls": {
+          "channel": "generic",
+          "required_profile": "payment-v1",
+          "enforcement_mode": "enforce",
+          "allowed_algorithms": [
+            "hmac-sha256",
+            "rsa",
+            "ml-dsa",
+            "hybrid"
+          ],
+          "require_pqc": false,
+          "require_signed_request": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        }
+      },
+      "policy_sets": {}
+    }
+  },
+  {
+    "id": "e1886e38-1bbe-4712-a44d-792e8ba4c76d",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-24T07:54:43.395Z",
+    "previous_hash": "9f81d5ec0f01b3e4b6cf4e7f40d99d228c13c47f8ceb6771e470860634c77ef3",
+    "new_hash": "9f81d5ec0f01b3e4b6cf4e7f40d99d228c13c47f8ceb6771e470860634c77ef3"
+  },
+  {
+    "id": "c05f08ba-c097-485f-a4c2-f4b0470f5332",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T15:57:51.815Z",
+    "previous_hash": "9f81d5ec0f01b3e4b6cf4e7f40d99d228c13c47f8ceb6771e470860634c77ef3",
+    "new_hash": "9f81d5ec0f01b3e4b6cf4e7f40d99d228c13c47f8ceb6771e470860634c77ef3"
+  },
+  {
+    "id": "25ffdba0-8253-4903-83da-fd4df7d53634",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T15:57:49.097Z",
+    "previous_hash": "9f81d5ec0f01b3e4b6cf4e7f40d99d228c13c47f8ceb6771e470860634c77ef3",
+    "new_hash": "9f81d5ec0f01b3e4b6cf4e7f40d99d228c13c47f8ceb6771e470860634c77ef3"
+  },
+  {
+    "id": "c5c2c888-6efa-49ee-8696-2a8ec5ff6df0",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T14:18:15.820Z",
+    "previous_hash": "0fb8bbb4a4c07a6a86d650b3d9d194094f46b210ccaa090a7c52a98335930e19",
+    "new_hash": "9f81d5ec0f01b3e4b6cf4e7f40d99d228c13c47f8ceb6771e470860634c77ef3"
+  },
+  {
+    "id": "6080388c-2dfa-47e9-868f-9b4af3177c8f",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T14:18:12.774Z",
+    "previous_hash": "d18106dc089c0ab5debcf4def95739156c19c4b8b7a4104ca72766c882825cc5",
+    "new_hash": "0fb8bbb4a4c07a6a86d650b3d9d194094f46b210ccaa090a7c52a98335930e19"
+  },
+  {
+    "id": "85ede98c-61f3-4e5c-bfa8-11f9da18788d",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T06:20:42.883Z",
+    "previous_hash": "d18106dc089c0ab5debcf4def95739156c19c4b8b7a4104ca72766c882825cc5",
+    "new_hash": "d18106dc089c0ab5debcf4def95739156c19c4b8b7a4104ca72766c882825cc5"
+  },
+  {
+    "id": "3185b4d4-aeea-4c2a-9cf5-7c4e83cd3148",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T06:13:03.480Z",
+    "previous_hash": "14f7e911db80b602b6e188a909f55a9444d3d03f289ad4e9609242bdeebce9b3",
+    "new_hash": "d18106dc089c0ab5debcf4def95739156c19c4b8b7a4104ca72766c882825cc5"
+  },
+  {
+    "id": "6576caa5-c03e-45dd-bb4b-cb8977088609",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T05:22:53.895Z",
+    "previous_hash": "8aafe1b8d152ff46d47d98f3a2c0ecd3a5a4e980954b665bf2f5c571737a013f",
+    "new_hash": "14f7e911db80b602b6e188a909f55a9444d3d03f289ad4e9609242bdeebce9b3"
+  },
+  {
+    "id": "694e0f70-c5b3-452a-bb0a-675c1d4d4c5f",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T05:17:57.747Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "8aafe1b8d152ff46d47d98f3a2c0ecd3a5a4e980954b665bf2f5c571737a013f"
+  },
+  {
+    "id": "1f959681-16f5-4915-90ab-853208ac8782",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T05:16:50.319Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "64413118-ce0d-43d4-a881-2a69b7ccae02",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-21T05:16:13.994Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "bc0c5705-5d5a-4d0e-896e-888f54ffea95",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:40:40.830Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "592cda63-3fb5-4b32-a620-6b3a2a3d9bc5",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:40:32.455Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "6fcb963f-1acb-4403-a12d-eaf82811a7c2",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:38:23.252Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "1773e579-c4eb-42ef-9360-7ace4d691a7e",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:38:08.935Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "71a6bea1-8b5e-40a1-8519-ad6086224a13",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:37:49.455Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "327795c5-c8a9-45da-b865-db5ee563b0ca",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:37:34.214Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "dcb91aa0-c2d8-4932-b057-c2faf6661677",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:04:06.332Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  },
+  {
+    "id": "bcae4f0a-90e4-4fe9-a489-a2bd2d0daf59",
+    "actor": "admin_api_key",
+    "source": "policy_api",
+    "environment": "local",
+    "changed_at": "2026-03-20T15:04:04.130Z",
+    "previous_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349",
+    "new_hash": "a5c98f7e7fd62fcd856e18f2db6124aefdfb7dfb44d9b1d936c3a7d7ed54e349"
+  }
+]

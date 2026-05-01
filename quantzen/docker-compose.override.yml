@@ -1,0 +1,4 @@
+services:
+  control-plane-ui-next:
+    ports:
+      - "5199:8080"

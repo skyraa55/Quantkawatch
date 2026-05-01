@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "QuantZen",
+  "version": "0.1.0",
+  "description": "Post-quantum API protection middleware extension",
+  "permissions": ["storage"],
+  "host_permissions": ["https://localhost:3000/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html"
+  },
+  "options_page": "src/options/index.html",
+  "content_scripts": [
+    {
+      "matches": ["https://localhost:3000/*"],
+      "js": ["src/content/interceptor.ts"],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}
