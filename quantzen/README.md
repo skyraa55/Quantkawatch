@@ -1,8 +1,8 @@
-# QuantZen Phase 4 (Gateway-Native Enforcement with Kong)
+# QuantZen
 
 QuantZen is a transaction-integrity control layer that sits between a gateway and backend banking APIs. It augments existing TLS/IAM/core banking flows with cryptographic payload binding, replay protection, policy enforcement, and auditability.
 
-## What Is Implemented
+## Implementation Details
 
 - Gateway -> Middleware -> Payment Service flow (backward compatible)
 - Protected routes:
@@ -236,9 +236,8 @@ Startup/runtime failures are explicit and actionable:
 - Authorization receipt proof is local-demo RSA and is not a legal non-repudiation artifact.
 - Policy controls are now channel-aware (`controls`) and can override service enforcement posture, but approvals and RBAC workflows are not implemented yet.
 
-## Extra Docs
+## Docs
 
-- RBI demo guide: [README_RBI_DEMO.md](/home/canna/Desktop/2026/zenith/quantzen/README_RBI_DEMO.md)
 - Architecture notes: [docs/architecture.md](/home/canna/Desktop/2026/zenith/quantzen/docs/architecture.md)
 - Crypto provider notes: [docs/crypto-providers.md](/home/canna/Desktop/2026/zenith/quantzen/docs/crypto-providers.md)
 - Multi-channel notes: [docs/multi-channel-architecture.md](/home/canna/Desktop/2026/zenith/quantzen/docs/multi-channel-architecture.md)
