@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto"
 import type { FastifyInstance } from "fastify"
+import { DemoCustomerService } from "../services/demo-customer-service"
 
 type CompatTransaction = {
   reference: string
@@ -607,12 +608,36 @@ async function forwardSignedToProtectedRoute(app: FastifyInstance, input: Secure
 export function registerFrontendCompatRoutes(app: FastifyInstance) {
   const users = new Map<string, CompatUser>()
   const emailToCustomerId = new Map<string, string>()
+  const demoCustomerService = new DemoCustomerService(process.env.QZ_DEMO_CUSTOMER_DB_PATH ?? "/tmp/quantzen-demo-customers.sqlite", {
+    legacyDefaultPassword: "Demo@1234"
+  })
 
   const defaultUser = seedUser()
   users.set(defaultUser.customerId, defaultUser)
   emailToCustomerId.set(defaultUser.email.toLowerCase(), defaultUser.customerId)
 
   const getUser = (customerId?: string) => (customerId ? users.get(customerId) : undefined)
+
+  const ensureCompatUser = (input: { customerId: string; email: string; mobile: string; fullName: string }) => {
+    const existing = users.get(input.customerId)
+    if (existing) {
+      emailToCustomerId.set(input.email.toLowerCase(), input.customerId)
+      return existing
+    }
+    const seeded = seedUser({
+      customerId: input.customerId,
+      email: input.email,
+      mobile: input.mobile,
+      fullName: input.fullName
+    })
+    users.set(input.customerId, seeded)
+    emailToCustomerId.set(input.email.toLowerCase(), input.customerId)
+    return seeded
+  }
+
+  app.addHook("onClose", async () => {
+    await demoCustomerService.close()
+  })
 
   app.get("/api/v1/healthz", async (request, reply) => {
     return reply.send(
@@ -638,12 +663,31 @@ export function registerFrontendCompatRoutes(app: FastifyInstance) {
       : Array.from(users.values()).find((entry) => entry.customerId.toUpperCase() === identifier.toUpperCase())?.customerId
     const user = customerId ? users.get(customerId) : undefined
 
-    if (!user || user.password !== password) {
+    if (user && user.password === password) {
+      user.lastLoginAt = nowIso()
+      return reply.send(ok(requestId, { customerId: user.customerId }))
+    }
+
+    // Persistent demo-customer fallback.
+    const demoCustomer = await demoCustomerService.getCustomerByIdentifier(identifier)
+    if (!demoCustomer) {
+      return reply.status(401).send(fail(requestId, "AUTH_INVALID_CREDENTIALS", "Invalid customer ID/email or password."))
+    }
+    const accepted = await demoCustomerService.verifyPassword({
+      customerId: demoCustomer.customer_id,
+      password
+    })
+    if (!accepted) {
       return reply.status(401).send(fail(requestId, "AUTH_INVALID_CREDENTIALS", "Invalid customer ID/email or password."))
     }
 
-    user.lastLoginAt = nowIso()
-    return reply.send(ok(requestId, { customerId: user.customerId }))
+    ensureCompatUser({
+      customerId: demoCustomer.customer_id,
+      email: demoCustomer.email ?? `${demoCustomer.customer_id.toLowerCase()}@demo.local`,
+      mobile: demoCustomer.phone ?? "9000000000",
+      fullName: demoCustomer.full_name
+    }).lastLoginAt = nowIso()
+    return reply.send(ok(requestId, { customerId: demoCustomer.customer_id }))
   })
 
   app.post("/api/v1/auth/register", async (request, reply) => {
@@ -657,7 +701,8 @@ export function registerFrontendCompatRoutes(app: FastifyInstance) {
     if (!fullName || !email || !mobile || !password) {
       return reply.status(400).send(fail(requestId, "AUTH_INVALID_REGISTRATION", "fullName, email, mobile and password are required."))
     }
-    if (emailToCustomerId.has(email)) {
+    const demoExisting = await demoCustomerService.getCustomerByEmail(email)
+    if (emailToCustomerId.has(email) || demoExisting) {
       return reply.status(409).send(fail(requestId, "AUTH_EMAIL_EXISTS", "This email is already registered. Please login."))
     }
 
@@ -678,10 +723,87 @@ export function registerFrontendCompatRoutes(app: FastifyInstance) {
     return reply.status(201).send(ok(requestId, { customerId }, "AUTH_REGISTERED"))
   })
 
+  app.post("/api/v1/auth/provision", async (request, reply) => {
+    const body = (request.body ?? {}) as {
+      customerId?: string
+      fullName?: string
+      email?: string
+      mobile?: string
+      password?: string
+    }
+    const requestId = String(request.id)
+    const customerId = body.customerId?.trim()
+    const fullName = body.fullName?.trim()
+    const email = body.email?.trim().toLowerCase()
+    const mobile = body.mobile?.trim()
+    const password = body.password?.trim() || "Demo@1234"
+
+    if (!customerId || !fullName || !email || !mobile) {
+      return reply.status(400).send(
+        fail(requestId, "AUTH_INVALID_PROVISION", "customerId, fullName, email and mobile are required.")
+      )
+    }
+
+    const existingById = users.get(customerId)
+    if (existingById) {
+      return reply.send(ok(requestId, { customerId: existingById.customerId }, "AUTH_PROVISIONED"))
+    }
+
+    const existingByEmailId = emailToCustomerId.get(email)
+    if (existingByEmailId) {
+      return reply.send(ok(requestId, { customerId: existingByEmailId }, "AUTH_PROVISIONED"))
+    }
+
+    // If persistent demo profile exists, bind compat runtime profile to that canonical ID.
+    const demoById = await demoCustomerService.getCustomer(customerId)
+    if (demoById) {
+      ensureCompatUser({
+        customerId: demoById.customer_id,
+        email: demoById.email ?? email,
+        mobile: demoById.phone ?? mobile,
+        fullName: demoById.full_name
+      })
+      return reply.send(ok(requestId, { customerId: demoById.customer_id }, "AUTH_PROVISIONED"))
+    }
+
+    const demoByEmail = await demoCustomerService.getCustomerByEmail(email)
+    if (demoByEmail) {
+      ensureCompatUser({
+        customerId: demoByEmail.customer_id,
+        email: demoByEmail.email ?? email,
+        mobile: demoByEmail.phone ?? mobile,
+        fullName: demoByEmail.full_name
+      })
+      return reply.send(ok(requestId, { customerId: demoByEmail.customer_id }, "AUTH_PROVISIONED"))
+    }
+
+    const newUser = seedUser({
+      customerId,
+      email,
+      mobile,
+      fullName,
+      password
+    })
+    users.set(customerId, newUser)
+    emailToCustomerId.set(email, customerId)
+    return reply.status(201).send(ok(requestId, { customerId }, "AUTH_PROVISIONED"))
+  })
+
   app.get("/api/v1/bootstrap", async (request, reply) => {
     const requestId = String(request.id)
     const customerId = (request.query as { customerId?: string }).customerId?.trim()
-    const user = getUser(customerId)
+    let user = getUser(customerId)
+    if (!user && customerId) {
+      const demoCustomer = await demoCustomerService.getCustomer(customerId)
+      if (demoCustomer) {
+        user = ensureCompatUser({
+          customerId: demoCustomer.customer_id,
+          email: demoCustomer.email ?? `${demoCustomer.customer_id.toLowerCase()}@demo.local`,
+          mobile: demoCustomer.phone ?? "9000000000",
+          fullName: demoCustomer.full_name
+        })
+      }
+    }
     if (!customerId || !user) {
       return reply.status(404).send(fail(requestId, "USER_NOT_FOUND", "User profile not found for the provided customerId."))
     }

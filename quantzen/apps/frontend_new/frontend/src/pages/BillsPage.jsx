@@ -1,16 +1,23 @@
 import { useMemo, useState } from 'react';
-import AppLayout from '../layouts/AppLayout';
 import useBankStore from '../store/bankStore';
 import { useToast } from '../hooks/use-toast';
-import { formatINR } from '../lib/format';
 
-const CATEGORIES = ['Electricity', 'Mobile', 'DTH', 'Water'];
+const CATEGORIES = [
+  { id: 'Electricity', icon: 'electric_bolt' },
+  { id: 'Mobile', icon: 'smartphone' },
+  { id: 'DTH', icon: 'tv' },
+  { id: 'Water', icon: 'water_drop' }
+];
+
+function Icon({ name, className = '' }) {
+  return <span className={`material-symbols-outlined ${className}`}>{name}</span>;
+}
 
 export default function BillsPage() {
   const { toast } = useToast();
   const { billers, payBill } = useBankStore();
 
-  const [category, setCategory] = useState(CATEGORIES[0]);
+  const [category, setCategory] = useState('Electricity');
   const [selectedBillerId, setSelectedBillerId] = useState('');
   const [amount, setAmount] = useState('');
   const [dueDate, setDueDate] = useState('');
@@ -21,7 +28,7 @@ export default function BillsPage() {
   const selected = billers.find((item) => item.id === selectedBillerId);
 
   const addBiller = () => {
-    toast({ title: 'Simulator note', description: 'Biller preview added in form. Persist can be wired to API.' });
+    toast({ title: 'Preview Mode', description: 'Biller details auto-filled in the payment form.' });
     setCategory(newBiller.category);
     setSelectedBillerId('');
     setAmount(newBiller.amount);
@@ -34,7 +41,7 @@ export default function BillsPage() {
     const finalDueDate = dueDate || selected?.dueDate || new Date().toISOString().slice(0, 10);
 
     if (!finalName || !finalAmount) {
-      toast({ title: 'Missing inputs', description: 'Select a biller and amount.', variant: 'destructive' });
+      toast({ title: 'Missing Information', description: 'Please select a biller and enter the amount.', variant: 'destructive' });
       return;
     }
 
@@ -48,88 +55,129 @@ export default function BillsPage() {
     setLoading(false);
 
     if (!response.ok) {
-      toast({ title: 'Bill payment failed', description: response.message, variant: 'destructive' });
+      toast({ title: 'Transaction Failed', description: response.message, variant: 'destructive' });
       return;
     }
 
     setAmount('');
     setDueDate('');
-    toast({ title: 'Bill paid', description: `${finalName} paid successfully.` });
+    toast({ title: 'Bill Settle Successful', description: `${finalName} payment of ₹${finalAmount} processed.` });
   };
 
   return (
-    <AppLayout eyebrow="Bills" title="Bill Payments">
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <section className="rounded-[30px] border border-slate-200/70 bg-white/85 p-5 shadow-card lg:col-span-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">Categories</p>
-          <div className="mt-3 flex flex-wrap gap-2">
+    <div className="animate-fade-up space-y-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        
+        {/* Main Payment Section */}
+        <section className="bg-white rounded-[3rem] border border-slate-100 p-8 md:p-10 shadow-sm lg:col-span-8">
+          <div className="mb-10">
+            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Bill Pay Hub</h2>
+            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-1">Settle utilities and subscriptions</p>
+          </div>
+
+          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 mb-4 ml-1">Categories</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
             {CATEGORIES.map((item) => (
               <button
-                key={item}
-                onClick={() => setCategory(item)}
-                className={`rounded-2xl px-4 py-2 text-sm font-semibold ${item === category ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`}
+                key={item.id}
+                onClick={() => setCategory(item.id)}
+                className={`flex flex-col items-center gap-3 p-5 rounded-[2rem] border-2 transition-all active:scale-95 ${
+                  item.id === category 
+                    ? 'border-primary bg-primary/5 text-primary shadow-lg shadow-primary/10' 
+                    : 'border-slate-50 bg-slate-50 text-slate-400 hover:border-slate-200'
+                }`}
               >
-                {item}
+                <Icon name={item.icon} className="text-2xl" />
+                <span className="text-[10px] font-black uppercase tracking-widest">{item.id}</span>
               </button>
             ))}
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Select Biller</label>
-              <select value={selectedBillerId} onChange={(event) => setSelectedBillerId(event.target.value)} className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none">
-                <option value="">Choose biller</option>
-                {filteredBillers.map((item) => (
-                  <option key={item.id} value={item.id}>{item.name}</option>
-                ))}
-              </select>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Select Biller</label>
+              <div className="relative group">
+                <Icon name="business_center" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-primary transition-colors" />
+                <select 
+                  value={selectedBillerId} 
+                  onChange={(e) => setSelectedBillerId(e.target.value)} 
+                  className="w-full rounded-2xl border-2 border-transparent bg-slate-50 pl-12 pr-4 py-3.5 text-sm font-bold text-slate-900 outline-none transition-all focus:border-primary/20 focus:bg-white shadow-inner appearance-none cursor-pointer"
+                >
+                  <option value="">Choose registered biller</option>
+                  {filteredBillers.map((item) => (
+                    <option key={item.id} value={item.id}>{item.name}</option>
+                  ))}
+                </select>
+                <Icon name="expand_more" className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              </div>
             </div>
-            <Input label="Amount" type="number" value={amount} onChange={setAmount} placeholder={selected ? String(selected.amount) : '0.00'} />
-            <Input label="Due Date" type="date" value={dueDate} onChange={setDueDate} />
+
+            <Input label="Transaction Amount" type="number" value={amount} onChange={setAmount} placeholder={selected ? String(selected.amount) : '0.00'} icon="payments" />
+            <Input label="Due Date" type="date" value={dueDate} onChange={setDueDate} icon="event" />
           </div>
 
           <button
             onClick={payNow}
             disabled={loading}
-            className="brand-gradient mt-5 rounded-2xl px-5 py-3 text-sm font-semibold text-white shadow-blue disabled:opacity-70"
+            className="brand-gradient mt-10 w-full rounded-[1.5rem] py-5 text-xs font-black uppercase tracking-[0.2em] text-white shadow-orange-lg hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-50"
           >
-            {loading ? 'Processing...' : 'Pay Now'}
+            {loading ? 'Executing Settlement...' : 'Process Bill Payment'}
           </button>
         </section>
 
-        <section className="rounded-[30px] border border-slate-200/70 bg-white/85 p-5 shadow-card">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">Add Biller</p>
-          <div className="mt-3 space-y-3">
-            <Input label="Biller Name" value={newBiller.name} onChange={(value) => setNewBiller((prev) => ({ ...prev, name: value }))} />
-            <div>
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Category</label>
-              <select value={newBiller.category} onChange={(event) => setNewBiller((prev) => ({ ...prev, category: event.target.value }))} className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none">
-                {CATEGORIES.map((item) => <option key={item}>{item}</option>)}
-              </select>
+        {/* Quick Add Sidebar */}
+        <section className="bg-white rounded-[3rem] border border-slate-100 p-8 md:p-10 shadow-sm lg:col-span-4 h-fit">
+          <div className="mb-8">
+            <h3 className="text-lg font-black text-slate-900 tracking-tight">Quick Add</h3>
+            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-1">Register new utility</p>
+          </div>
+          
+          <div className="space-y-6">
+            <Input label="Biller Name" value={newBiller.name} onChange={(v) => setNewBiller((p) => ({ ...p, name: v }))} placeholder="e.g. Tata Power" icon="badge" />
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Category</label>
+              <div className="relative group">
+                <Icon name="category" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-primary transition-colors" />
+                <select 
+                  value={newBiller.category} 
+                  onChange={(e) => setNewBiller((p) => ({ ...p, category: e.target.value }))} 
+                  className="w-full rounded-2xl border-2 border-transparent bg-slate-50 pl-12 pr-4 py-3.5 text-sm font-bold text-slate-900 outline-none transition-all focus:border-primary/20 focus:bg-white shadow-inner appearance-none cursor-pointer"
+                >
+                  {CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.id}</option>)}
+                </select>
+                <Icon name="expand_more" className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              </div>
             </div>
-            <Input label="Expected Amount" type="number" value={newBiller.amount} onChange={(value) => setNewBiller((prev) => ({ ...prev, amount: value }))} />
-            <Input label="Due Date" type="date" value={newBiller.dueDate} onChange={(value) => setNewBiller((prev) => ({ ...prev, dueDate: value }))} />
-            <button onClick={addBiller} className="w-full rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700">
+            <Input label="Amount" type="number" value={newBiller.amount} onChange={(v) => setNewBiller((p) => ({ ...p, amount: v }))} placeholder="Expected amount" icon="payments" />
+            <Input label="Initial Due" type="date" value={newBiller.dueDate} onChange={(v) => setNewBiller((p) => ({ ...p, dueDate: v }))} icon="event" />
+            
+            <button 
+              onClick={addBiller} 
+              className="w-full mt-4 py-4 rounded-2xl border border-slate-100 bg-white text-[10px] font-black uppercase tracking-widest text-slate-400 hover:bg-slate-900 hover:text-white transition-all active:scale-95"
+            >
               Add Biller
             </button>
           </div>
         </section>
       </div>
-    </AppLayout>
+    </div>
   );
 }
 
-function Input({ label, value, onChange, type = 'text', placeholder }) {
+function Input({ label, value, onChange, type = 'text', placeholder, icon }) {
   return (
-    <div>
-      <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{label}</label>
-      <input
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-primary-container focus:ring-4 focus:ring-blue-100"
-      />
+    <div className="space-y-2">
+      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">{label}</label>
+      <div className="relative group">
+        <Icon name={icon} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-primary transition-colors text-[20px]" />
+        <input
+          type={type}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          className="w-full rounded-2xl border-2 border-transparent bg-slate-50 pl-12 pr-4 py-3.5 text-sm font-bold text-slate-900 outline-none transition-all focus:border-primary/20 focus:bg-white shadow-inner"
+        />
+      </div>
     </div>
   );
 }

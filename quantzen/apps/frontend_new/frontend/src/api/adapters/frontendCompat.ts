@@ -9,7 +9,13 @@ function toActionResult(envelope, fallbackMessage) {
 
 export async function loginAdapter(identifier, password) {
   const envelope = await apiClient.post('/api/v1/auth/login', { identifier, password });
-  return toActionResult(envelope, 'Login failed');
+  if (envelope.success) {
+    return toActionResult(envelope, 'Login failed');
+  }
+
+  // Fallback for demo-customer backed password auth to survive compat user-map resets.
+  const fallback = await apiClient.post('/api/demo/customers/password-login', { identifier, password });
+  return toActionResult(fallback, 'Login failed');
 }
 
 export async function registerAdapter(formData) {
@@ -128,4 +134,73 @@ export async function updateSecurityAdapter(customerId, security) {
     ...security,
   });
   return toActionResult(envelope, 'Failed to update security preferences');
+}
+
+export async function registerDemoCustomerAdapter(payload) {
+  const envelope = await apiClient.post('/api/demo/customers/register', payload);
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'Failed to register demo customer' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function setDemoCustomerMpinAdapter(customerId, mpin) {
+  const envelope = await apiClient.post(`/api/demo/customers/${encodeURIComponent(customerId)}/mpin`, { mpin });
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'Failed to set MPIN' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function registerDemoCustomerWithMpinAdapter(payload) {
+  const envelope = await apiClient.post('/api/demo/customers/register-with-mpin', payload);
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'Failed to register demo customer with MPIN' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function provisionAdapter(payload) {
+  const envelope = await apiClient.post('/api/v1/auth/provision', payload);
+  return toActionResult(envelope, 'Failed to provision customer session profile');
+}
+
+export async function resolveDemoCustomerAdapter(identifier) {
+  const envelope = await apiClient.get(`/api/demo/customers/resolve?identifier=${encodeURIComponent(identifier)}`);
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'Unable to resolve customer' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function loginWithDemoMpinAdapter(customerId, mpin) {
+  const envelope = await apiClient.post(`/api/demo/customers/${encodeURIComponent(customerId)}/login`, { mpin });
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'MPIN login failed' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function loginWithDemoMpinIdentifierAdapter(identifier, mpin) {
+  const envelope = await apiClient.post('/api/demo/customers/login-by-identifier', { identifier, mpin });
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'MPIN login failed' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function runGroverMpinAttackAdapter(customerId) {
+  const envelope = await apiClient.post(`/api/demo/attack/grover-mpin/${encodeURIComponent(customerId)}`, {});
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'Unable to run Grover MPIN demo attack' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function setProtectedDemoCustomerMpinAdapter(customerId, mpin) {
+  const envelope = await apiClient.post(`/api/demo/customers/${encodeURIComponent(customerId)}/mpin/protected`, { mpin });
+  if (!envelope.success) {
+    return { ok: false, message: envelope.error || 'Failed to set protected MPIN' };
+  }
+  return { ok: true, data: envelope.data };
 }

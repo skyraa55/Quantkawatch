@@ -8,17 +8,17 @@ export default function DeviceTrustPage() {
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
       {/* Header */}
-      <header className="w-full sticky top-0 z-50 bg-slate-50">
+      <header className="w-full sticky top-0 z-50 bg-gray-50">
         <div className="flex justify-between items-center max-w-7xl mx-auto px-8 h-20">
           <div className="flex items-center gap-3">
             <img src="/logo.png" alt="QuantKawach" className="h-8 w-auto rounded-lg" />
           </div>
           <nav className="hidden md:flex items-center gap-8">
             {['Security', 'Intelligence', 'Support'].map((l) => (
-              <a key={l} href="#" className="text-slate-500 hover:text-primary font-medium tracking-tight transition-colors text-sm">{l}</a>
+              <a key={l} href="#" className="text-gray-500 hover:text-primary font-medium tracking-tight transition-colors text-sm">{l}</a>
             ))}
           </nav>
-          <button className="px-6 py-2.5 bg-primary text-on-primary rounded-xl font-semibold text-sm tracking-tight cursor-pointer transition-all active:scale-95 hover:opacity-90">
+          <button className="px-6 py-2.5 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-2xl font-semibold text-sm tracking-tight cursor-pointer transition-all active:scale-95 hover:opacity-90">
             Enterprise Access
           </button>
         </div>
@@ -41,14 +41,14 @@ export default function DeviceTrustPage() {
               </p>
             </div>
             <div className="flex flex-col gap-4">
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low">
+              <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-low">
                 <span className="material-symbols-outlined text-primary p-2 bg-surface-container-lowest rounded-lg">shield_lock</span>
                 <div>
                   <p className="font-bold text-sm">Military-Grade Encryption</p>
                   <p className="text-xs text-on-surface-variant">Your device fingerprint is hashed and secured.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low">
+              <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-low">
                 <span className="material-symbols-outlined text-primary p-2 bg-surface-container-lowest rounded-lg">verified_user</span>
                 <div>
                   <p className="font-bold text-sm">NIST Compliant Protocols</p>
@@ -65,7 +65,7 @@ export default function DeviceTrustPage() {
               <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-primary-container/20 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000" />
               <div className="relative bg-surface-container-lowest rounded-3xl overflow-hidden shadow-2xl">
                 {/* Header banner */}
-                <div className="bg-primary text-on-primary px-8 py-4 flex items-center justify-between">
+                <div className="bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="material-symbols-outlined" style={{ fontSize: 20, fontVariationSettings: "'FILL' 1" }}>privacy_tip</span>
                     <span className="font-bold tracking-tight">New Device Detected</span>
@@ -107,8 +107,8 @@ export default function DeviceTrustPage() {
                   <div className="relative h-32 rounded-2xl overflow-hidden bg-surface-container-high flex items-center justify-center">
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary-container/5" />
                     <div className="relative flex flex-col items-center gap-2">
-                      <div className="w-4 h-4 bg-primary rounded-full animate-ping absolute" />
-                      <div className="w-3 h-3 bg-primary border-2 border-white rounded-full" />
+                      <div className="w-4 h-4 bg-gradient-to-r from-primary to-primary-container rounded-full animate-ping absolute" />
+                      <div className="w-3 h-3 bg-gradient-to-r from-primary to-primary-container border-2 border-white rounded-full" />
                     </div>
                     <div className="absolute bottom-2 right-3 text-[10px] font-mono text-outline">28.6139°N, 77.2090°E</div>
                   </div>
@@ -117,7 +117,7 @@ export default function DeviceTrustPage() {
                   <div className="space-y-3">
                     <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Select Trust Level</p>
                     <label
-                      className={`flex items-center p-4 rounded-2xl cursor-pointer border-2 transition-all ${trustLevel === 'personal' ? 'border-primary bg-primary-fixed/30' : 'border-transparent bg-surface-container hover:bg-surface-container-high'}`}
+                      className={`flex items-center p-4 rounded-2xl cursor-pointer border-2 transition-all ${trustLevel === 'personal' ? 'border-primary bg-gradient-to-r from-primary to-primary-container-fixed/30' : 'border-transparent bg-surface-container hover:bg-surface-container-high'}`}
                     >
                       <input type="radio" name="trust" className="hidden" checked={trustLevel === 'personal'} onChange={() => setTrustLevel('personal')} />
                       <div className="flex flex-col flex-1">
@@ -129,7 +129,7 @@ export default function DeviceTrustPage() {
                       </span>
                     </label>
                     <label
-                      className={`flex items-center p-4 rounded-2xl cursor-pointer border-2 transition-all ${trustLevel === 'onetime' ? 'border-primary bg-primary-fixed/30' : 'border-transparent bg-surface-container hover:bg-surface-container-high'}`}
+                      className={`flex items-center p-4 rounded-2xl cursor-pointer border-2 transition-all ${trustLevel === 'onetime' ? 'border-primary bg-gradient-to-r from-primary to-primary-container-fixed/30' : 'border-transparent bg-surface-container hover:bg-surface-container-high'}`}
                     >
                       <input type="radio" name="trust" className="hidden" checked={trustLevel === 'onetime'} onChange={() => setTrustLevel('onetime')} />
                       <div className="flex flex-col flex-1">
@@ -150,7 +150,7 @@ export default function DeviceTrustPage() {
                     >
                       Confirm & Access Vault
                     </button>
-                    <button className="w-full py-3 text-error font-bold text-sm tracking-tight hover:bg-error-container/20 rounded-xl transition-colors">
+                    <button className="w-full py-3 text-error font-bold text-sm tracking-tight hover:bg-error-container/20 rounded-2xl transition-colors">
                       Report Unauthorized Activity
                     </button>
                   </div>
@@ -162,12 +162,12 @@ export default function DeviceTrustPage() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t border-slate-200/20 bg-slate-50">
+      <footer className="w-full border-t border-gray-200/20 bg-gray-50">
         <div className="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto px-8 py-8 gap-4">
-          <div className="text-[10px] uppercase tracking-widest font-medium text-slate-400">© 2026 QUANTKAWACH SECURE SYSTEMS. ALL RIGHTS RESERVED.</div>
+          <div className="text-[10px] uppercase tracking-widest font-medium text-gray-400">© 2026 QUANTKAWACH SECURE SYSTEMS. ALL RIGHTS RESERVED.</div>
           <div className="flex gap-6">
             {['Privacy Policy', 'Terms of Service', 'Security Audit', 'Regulatory Disclosure'].map((l) => (
-              <a key={l} href="#" className="text-[10px] uppercase tracking-widest font-medium text-slate-400 hover:text-primary transition-colors">{l}</a>
+              <a key={l} href="#" className="text-[10px] uppercase tracking-widest font-medium text-gray-400 hover:text-primary transition-colors">{l}</a>
             ))}
           </div>
         </div>

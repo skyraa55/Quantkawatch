@@ -46,7 +46,7 @@ export default function VaultAssetsPage() {
     <div className="pb-16">
       <div className="mb-8">
         <h2 className="text-3xl font-extrabold font-manrope tracking-tight text-on-surface mb-2">Vault Assets</h2>
-        <p className="text-slate-500 text-sm">Manage your balances and initiate secure transfers.</p>
+        <p className="text-gray-500 text-sm">Manage your balances and initiate secure transfers.</p>
       </div>
 
       {/* Account Summary */}
@@ -68,38 +68,38 @@ export default function VaultAssetsPage() {
         </div>
         <div className="kpi-card">
           <div className="flex justify-between items-start mb-4">
-            <span className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">CC Outstanding</span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400 font-bold">CC Outstanding</span>
             <span className="material-symbols-outlined text-red-500 opacity-50" style={{ fontSize: 22 }}>credit_card</span>
           </div>
           <p className="text-3xl font-extrabold font-manrope text-red-600 mb-1">₹{useAppStore.getState().ccOutstanding.toLocaleString('en-IN')}</p>
-          <p className="text-xs text-slate-400">Due: 15th May 2026</p>
+          <p className="text-xs text-gray-400">Due: 15th May 2026</p>
         </div>
         <div className="kpi-card">
           <div className="flex justify-between items-start mb-4">
-            <span className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Monthly Spend</span>
-            <span className="material-symbols-outlined text-amber-500 opacity-50" style={{ fontSize: 22 }}>trending_up</span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Monthly Spend</span>
+            <span className="material-symbols-outlined text-yellow-500 opacity-50" style={{ fontSize: 22 }}>trending_up</span>
           </div>
           <p className="text-3xl font-extrabold font-manrope text-on-surface mb-1">₹14,900</p>
-          <div className="h-1 w-full bg-slate-100 rounded-full mt-3">
-            <div className="h-full bg-amber-500 rounded-full" style={{ width: '42%' }} />
+          <div className="h-1 w-full bg-gray-100 rounded-full mt-3">
+            <div className="h-full bg-yellow-500 rounded-full" style={{ width: '42%' }} />
           </div>
-          <p className="text-xs text-slate-400 mt-1">42% of ₹35,000 limit</p>
+          <p className="text-xs text-gray-400 mt-1">42% of ₹35,000 limit</p>
         </div>
       </div>
 
       {/* Pay/Transfer Module */}
-      <div className="bg-white rounded-2xl shadow-card border border-outline-variant/10 overflow-hidden">
-        <div className="p-6 border-b border-slate-100">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="p-6 border-b border-gray-100">
           <h3 className="text-lg font-bold font-manrope text-on-surface">Pay / Transfer</h3>
-          <p className="text-sm text-slate-400 mt-1">Secure IMPS · NEFT · UPI transfers</p>
+          <p className="text-sm text-gray-400 mt-1">Secure IMPS · NEFT · UPI transfers</p>
         </div>
 
         {/* Stepper */}
-        <div className="flex border-b border-slate-100 bg-slate-50 overflow-x-auto no-scrollbar scroll-smooth">
+        <div className="flex border-b border-gray-100 bg-gray-50 overflow-x-auto no-scrollbar scroll-smooth">
           <div className="flex min-w-[500px] w-full items-center">
           {(['select', 'amount', 'review', 'success'] as Step[]).map((s, i) => (
-            <div key={s} className={`flex-1 flex items-center justify-center py-3 text-xs font-bold uppercase tracking-widest transition-colors ${step === s ? 'text-primary border-b-2 border-primary' : i < ['select','amount','review','success'].indexOf(step) ? 'text-emerald-600' : 'text-slate-400'}`}>
-              <span className={`w-5 h-5 rounded-full flex items-center justify-center mr-2 text-[10px] font-black ${step === s ? 'bg-primary text-white' : i < ['select','amount','review','success'].indexOf(step) ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-400'}`}>{i + 1}</span>
+            <div key={s} className={`flex-1 flex items-center justify-center py-3 text-xs font-bold uppercase tracking-widest transition-colors ${step === s ? 'text-primary border-b-2 border-primary' : i < ['select','amount','review','success'].indexOf(step) ? 'text-emerald-600' : 'text-gray-400'}`}>
+              <span className={`w-5 h-5 rounded-full flex items-center justify-center mr-2 text-[10px] font-black ${step === s ? 'bg-gradient-to-r from-primary to-primary-container text-white' : i < ['select','amount','review','success'].indexOf(step) ? 'bg-emerald-500 text-white' : 'bg-gray-200 text-gray-400'}`}>{i + 1}</span>
               {s === 'select' ? 'Beneficiary' : s.charAt(0).toUpperCase() + s.slice(1)}
             </div>
           ))}
@@ -109,19 +109,19 @@ export default function VaultAssetsPage() {
         <div className="p-8">
           {step === 'select' && (
             <div className="space-y-4">
-              <p className="text-sm font-semibold text-slate-600 mb-4">Select a beneficiary</p>
+              <p className="text-sm font-semibold text-gray-600 mb-4">Select a beneficiary</p>
               {BENEFICIARIES.map((ben) => (
                 <label
                   key={ben.account}
-                  className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${selectedBen?.account === ben.account ? 'border-primary bg-primary-fixed/20' : 'border-outline-variant/20 hover:border-primary/40'}`}
+                  className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${selectedBen?.account === ben.account ? 'border-primary bg-gradient-to-r from-primary to-primary-container-fixed/20' : 'border-gray-100/20 hover:border-primary/40'}`}
                 >
                   <input type="radio" className="hidden" name="ben" checked={selectedBen?.account === ben.account} onChange={() => setSelectedBen(ben)} />
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-primary to-primary-container/10 flex items-center justify-center flex-shrink-0">
                     <span className="text-primary font-bold text-sm">{ben.name[0]}</span>
                   </div>
                   <div className="flex-1">
                     <p className="font-bold text-on-surface">{ben.name}</p>
-                    <p className="text-xs text-slate-400">{ben.bank} · {ben.account} · {ben.ifsc}</p>
+                    <p className="text-xs text-gray-400">{ben.bank} · {ben.account} · {ben.ifsc}</p>
                   </div>
                   {selectedBen?.account === ben.account && (
                     <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
@@ -143,7 +143,7 @@ export default function VaultAssetsPage() {
               <div>
                 <label className="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-2">Transfer Amount (₹)</label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-lg">₹</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-lg">₹</span>
                   <input
                     type="number"
                     value={amount}
@@ -152,7 +152,7 @@ export default function VaultAssetsPage() {
                     placeholder="0"
                   />
                 </div>
-                <p className="text-xs text-slate-400 mt-1">Available: ₹{balance.toLocaleString('en-IN')}</p>
+                <p className="text-xs text-gray-400 mt-1">Available: ₹{balance.toLocaleString('en-IN')}</p>
                 {amtError && <p className="text-sm text-error mt-1">{amtError}</p>}
               </div>
               <div>
@@ -162,7 +162,7 @@ export default function VaultAssetsPage() {
                     <button
                       key={m}
                       onClick={() => setMethod(m)}
-                      className={`py-3 rounded-xl border-2 font-bold text-sm transition-all ${method === m ? 'border-primary bg-primary text-white' : 'border-outline-variant/20 text-slate-600 hover:border-primary/40'}`}
+                      className={`py-3 rounded-2xl border-2 font-bold text-sm transition-all ${method === m ? 'border-primary bg-gradient-to-r from-primary to-primary-container text-white' : 'border-gray-100/20 text-gray-600 hover:border-primary/40'}`}
                     >
                       {m}
                     </button>
@@ -179,7 +179,7 @@ export default function VaultAssetsPage() {
           {step === 'review' && selectedBen && (
             <div className="max-w-sm mx-auto">
               <div className="bg-surface-container-low rounded-2xl p-6 space-y-4 mb-6">
-                <h4 className="text-sm font-bold uppercase tracking-widest text-slate-400">Review Transfer</h4>
+                <h4 className="text-sm font-bold uppercase tracking-widest text-gray-400">Review Transfer</h4>
                 {[
                   { label: 'To', value: selectedBen.name },
                   { label: 'Account', value: `${selectedBen.bank} · ${selectedBen.account}` },
@@ -188,8 +188,8 @@ export default function VaultAssetsPage() {
                   { label: 'Reference', value: refNo },
                   { label: 'PQC Encryption', value: 'CRYSTALS-Kyber (NIST L3)' },
                 ].map(({ label, value }) => (
-                  <div key={label} className="flex justify-between items-center py-2 border-b border-slate-200/50">
-                    <span className="text-xs text-slate-400 font-medium">{label}</span>
+                  <div key={label} className="flex justify-between items-center py-2 border-b border-gray-200/50">
+                    <span className="text-xs text-gray-400 font-medium">{label}</span>
                     <span className="text-sm font-bold text-on-surface">{value}</span>
                   </div>
                 ))}
@@ -207,9 +207,9 @@ export default function VaultAssetsPage() {
                 <span className="material-symbols-outlined text-emerald-600" style={{ fontSize: 40, fontVariationSettings: "'FILL' 1" }}>check_circle</span>
               </div>
               <h3 className="text-2xl font-extrabold font-manrope text-on-surface mb-2">Transfer Successful!</h3>
-              <p className="text-slate-500 mb-1">₹{parseFloat(amount).toLocaleString('en-IN')} sent to <strong>{selectedBen?.name}</strong></p>
-              <p className="text-xs text-slate-400 mb-6 font-mono">Ref: {refNo}</p>
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-6">
+              <p className="text-gray-500 mb-1">₹{parseFloat(amount).toLocaleString('en-IN')} sent to <strong>{selectedBen?.name}</strong></p>
+              <p className="text-xs text-gray-400 mb-6 font-mono">Ref: {refNo}</p>
+              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-6">
                 <p className="text-xs text-emerald-700 font-bold">New Balance: ₹{balance.toLocaleString('en-IN')}</p>
               </div>
               <button className="btn-primary px-8" onClick={() => { setStep('select'); setAmount(''); setSelectedBen(null); }}>

@@ -3,15 +3,19 @@ import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../layouts/AuthLayout';
 import useBankStore, { delay } from '../store/bankStore';
 import { DEMO_CREDENTIALS } from '../data/mockData';
+import { loginWithDemoMpinIdentifierAdapter } from '../api/adapters/frontendCompat';
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const login = useBankStore((state) => state.login);
+  const loginWithCustomerId = useBankStore((state) => state.loginWithCustomerId);
 
-  const [form, setForm] = useState({ customerId: '', password: '' });
+  const [mode, setMode] = useState('password');
+  const [form, setForm] = useState({ customerId: '', password: '', mpin: '' });
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const setField = (name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -20,134 +24,190 @@ export default function LoginPage() {
   };
 
   const validate = () => {
-    const nextErrors = {};
-    if (!form.customerId.trim()) nextErrors.customerId = 'Customer ID is required';
-    if (!form.password.trim()) nextErrors.password = 'Password is required';
-    return nextErrors;
+    const next = {};
+    if (!form.customerId.trim()) next.customerId = 'Customer ID is required';
+    if (mode === 'password') {
+      if (!form.password.trim()) next.password = 'Password is required';
+    } else {
+      if (!/^\d{4}$/.test(form.mpin.trim())) {
+        next.mpin = 'MPIN must be exactly 4 digits';
+      }
+      const identifier = form.customerId.trim();
+      if (!/^FB-/i.test(identifier) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) {
+        next.customerId = 'Enter Customer ID (FB-...) or registered email';
+      }
+    }
+    return next;
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const nextErrors = validate();
-    if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors);
-      return;
-    }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length) { setErrors(errs); return; }
 
     setLoading(true);
-    await delay(900);
-    const result = await login(form.customerId.trim(), form.password.trim());
+    await delay(1000);
+    let result;
+    if (mode === 'password') {
+      result = await login(form.customerId.trim(), form.password.trim());
+    } else {
+      result = await loginWithDemoMpinIdentifierAdapter(form.customerId.trim(), form.mpin.trim());
+    }
     setLoading(false);
 
-    if (!result.ok) {
-      setApiError(result.message);
+    if (!result.ok) { setApiError(result.message); return; }
+    if (mode === 'mpin') {
+      const customerId = result.data?.customerId;
+      const session = await loginWithCustomerId(customerId, form.customerId.trim());
+      if (!session.ok) {
+        setApiError(session.message || 'Unable to initialize customer session after MPIN login.');
+        return;
+      }
+      navigate('/dashboard', { state: { identifier: form.customerId.trim(), customerId } });
       return;
     }
-
     navigate('/otp', { state: { identifier: form.customerId.trim() } });
   };
 
   return (
     <AuthLayout>
-      <div className="mb-8 flex items-center gap-2">
-        <div className="h-1.5 w-14 rounded-full bg-primary-container" />
-        <div className="h-1.5 w-14 rounded-full bg-slate-200" />
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">Step 1 of 2</p>
+      <div className="mb-10">
+        <h2 className="font-headline text-3xl font-black text-slate-900 mb-2 tracking-tight">Sign In</h2>
+        <p className="text-sm text-slate-500 font-medium">Access your secure simulator environment.</p>
       </div>
 
-      <h2 className="font-headline text-3xl font-black text-slate-950">Welcome Back</h2>
-      <p className="mt-2 text-sm text-slate-600">Use your Customer ID and password to begin secure login.</p>
-
-      <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-xs text-slate-700">
-        <p className="font-semibold text-primary-container">Demo Access</p>
-        <p className="mt-1 font-mono">{DEMO_CREDENTIALS.customerId} / {DEMO_CREDENTIALS.password}</p>
+      <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1">
         <button
           type="button"
-          onClick={() => setForm({ customerId: DEMO_CREDENTIALS.customerId, password: DEMO_CREDENTIALS.password })}
-          className="mt-2 text-[11px] font-semibold text-primary-container hover:underline"
+          onClick={() => setMode('password')}
+          className={`rounded-xl px-3 py-2 text-xs font-black uppercase tracking-wider transition ${mode === 'password' ? 'bg-white text-slate-900 shadow' : 'text-slate-500'}`}
         >
-          Auto-fill credentials
+          Password Login
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('mpin')}
+          className={`rounded-xl px-3 py-2 text-xs font-black uppercase tracking-wider transition ${mode === 'mpin' ? 'bg-white text-slate-900 shadow' : 'text-slate-500'}`}
+        >
+          MPIN Login
+        </button>
+      </div>
+
+      {/* Demo credentials banner */}
+      <div className="mb-8 rounded-2xl border border-amber-100 bg-amber-50/50 p-5 text-[11px] font-bold text-amber-800 leading-relaxed group">
+        <div className="flex items-center justify-between mb-2">
+          <p className="font-black uppercase tracking-widest text-amber-700">Simulator Access</p>
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-400 group-hover:animate-ping" />
+        </div>
+        <p className="font-mono bg-white/50 px-2 py-1 rounded inline-block mb-3 border border-amber-100">
+          ID: {DEMO_CREDENTIALS.customerId} | Pass: {DEMO_CREDENTIALS.password}
+        </p>
+        <button
+          type="button"
+          onClick={() =>
+            setForm((prev) => ({
+              ...prev,
+              customerId: DEMO_CREDENTIALS.customerId,
+              password: DEMO_CREDENTIALS.password,
+            }))
+          }
+          className="block w-full text-left text-amber-700 hover:underline transition font-black uppercase tracking-widest"
+        >
+          Auto-fill credentials →
         </button>
       </div>
 
       {apiError && (
-        <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">
+        <div className="mb-6 rounded-xl border border-red-100 bg-red-50 p-3 text-xs font-bold text-red-600 flex items-center gap-2">
+          <span className="material-symbols-outlined text-[18px]">warning</span>
           {apiError}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         <Field
-          label="Customer ID"
-          icon="person"
+          label="Customer ID or Email"
+          icon="account_circle"
           value={form.customerId}
-          onChange={(value) => setField('customerId', value)}
-          placeholder="FB-2024-00042"
+          onChange={(v) => setField('customerId', v)}
+          placeholder="FB-XXXX-0000 or name@email.com"
           error={errors.customerId}
         />
-
-        <Field
-          label="Password"
-          icon="lock"
-          type="password"
-          value={form.password}
-          onChange={(value) => setField('password', value)}
-          placeholder="Your password"
-          error={errors.password}
-        />
+        {mode === 'password' ? (
+          <Field
+            label="Password"
+            icon="lock"
+            type={showPassword ? 'text' : 'password'}
+            value={form.password}
+            onChange={(v) => setField('password', v)}
+            placeholder="••••••••"
+            error={errors.password}
+            onToggle={() => setShowPassword((p) => !p)}
+            visible={showPassword}
+          />
+        ) : (
+          <Field
+            label="MPIN"
+            icon="dialpad"
+            type="password"
+            value={form.mpin}
+            onChange={(v) => setField('mpin', v.replace(/\D/g, '').slice(0, 4))}
+            placeholder="••••"
+            error={errors.mpin}
+          />
+        )}
 
         <button
           type="submit"
           disabled={loading}
-          className="brand-gradient mt-2 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-4 text-sm font-semibold text-white shadow-blue transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
+          className="brand-gradient mt-4 flex w-full items-center justify-center gap-3 rounded-2xl px-6 py-5 text-sm font-black text-white shadow-orange-lg transition-all hover:scale-[1.01] active:scale-95 disabled:opacity-60"
         >
-          {loading ? (
+          {loading ? 'Authenticating...' : (
             <>
-              <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-              </svg>
-              Authenticating
-            </>
-          ) : (
-            <>
-              Login
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              {mode === 'password' ? 'Secure Login' : 'Login with MPIN'}
+              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
             </>
           )}
         </button>
       </form>
 
-      <div className="mt-5 flex items-center justify-between text-sm">
-        <button type="button" className="text-slate-500 hover:text-primary-container hover:underline">Forgot Password</button>
-        <Link to="/register" className="font-semibold text-primary-container hover:underline">Create account</Link>
-      </div>
-
-      <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">OTP Step</p>
-        <p className="mt-1 text-xs text-slate-600">After login you will verify with OTP before entering dashboard.</p>
+      <div className="mt-10 flex items-center justify-between text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
+        <button type="button" className="hover:text-primary transition">Recovery</button>
+        <div className="flex items-center gap-4">
+          <Link to="/grover-demo" className="text-amber-600 hover:underline transition">Grover Demo</Link>
+          <Link to="/register" className="text-primary hover:underline transition">Create Account</Link>
+        </div>
       </div>
     </AuthLayout>
   );
 }
 
-function Field({ label, icon, type = 'text', value, onChange, placeholder, error }) {
+function Field({ label, icon, type = 'text', value, onChange, placeholder, error, onToggle, visible }) {
   return (
-    <div>
-      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{label}</label>
-      <div className="relative">
-        <span className="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">{icon}</span>
+    <div className="space-y-2">
+      <label className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 ml-0.5">{label}</label>
+      <div className="relative group">
+        <span className="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[20px] text-slate-300 group-focus-within:text-primary transition-colors">
+          {icon}
+        </span>
         <input
           type={type}
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`w-full rounded-2xl border bg-white py-3.5 pl-12 pr-4 text-sm text-slate-800 outline-none transition ${
-            error ? 'border-red-300 ring-4 ring-red-100' : 'border-slate-200 focus:border-primary-container focus:ring-4 focus:ring-blue-100'
+          className={`w-full rounded-2xl border-2 bg-slate-50/50 py-4 pl-12 pr-12 text-sm font-bold text-slate-900 outline-none transition-all ${
+            error
+              ? 'border-red-100 bg-red-50/50'
+              : 'border-transparent focus:border-primary/20 focus:bg-white focus:shadow-xl'
           }`}
         />
+        {onToggle && (
+          <button type="button" onClick={onToggle} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-primary transition-colors">
+            <span className="material-symbols-outlined text-[20px]">{visible ? 'visibility_off' : 'visibility'}</span>
+          </button>
+        )}
       </div>
-      {error && <p className="mt-1 text-xs font-medium text-red-600">{error}</p>}
+      {error && <p className="text-[10px] font-black text-red-500 uppercase tracking-widest ml-0.5 mt-1">{error}</p>}
     </div>
   );
 }

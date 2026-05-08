@@ -137,6 +137,9 @@ describe("payment flow integration", () => {
       QZ_AUDIT_MAX_RECORDS: 10000,
       QZ_AUDIT_TTL_SECONDS: 3600,
       QZ_CONTROL_PLANE_PROTECTION: false,
+      QZ_DEMO_CUSTOMER_DB_PATH: join(fixtureDir, "demo-customers.sqlite"),
+      ENABLE_WEAK_MPIN_DEMO: true,
+      ENABLE_DEMO_ATTACK: false,
       ...envOverrides
     };
 

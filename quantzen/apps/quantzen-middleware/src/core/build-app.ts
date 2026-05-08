@@ -29,6 +29,7 @@ import type { AuthorizationContext } from "../services/authorization-service";
 import type { DeploymentEnvironment } from "../types/service-registry";
 import { CircuitBreaker, TokenBucketLimiter, fetchWithTimeout } from "./runtime-guards";
 import { registerFrontendCompatRoutes } from "./frontend-compat-routes";
+import { registerDemoCustomerRoutes } from "./demo-customer-routes";
 
 export type BuildAppDeps = {
   env: AppEnv;
@@ -37,6 +38,7 @@ export type BuildAppDeps = {
 };
 
 export async function buildApp({ env, redisClient, fetchImpl = fetch }: BuildAppDeps) {
+  const normalizePem = (value: string) => value.replace(/\\n/g, "\n");
   const corsAllowedOrigins = parseCommaSeparatedList(env.QZ_CORS_ALLOWED_ORIGINS);
   const app = Fastify({
     logger: {
@@ -154,8 +156,8 @@ export async function buildApp({ env, redisClient, fetchImpl = fetch }: BuildApp
   });
   const cryptoServices = await createCryptoServices({
     hmacSecret: env.QZ_LOCAL_SIGNING_SECRET,
-    rsaPrivateKeyPem: env.QZ_RSA_PRIVATE_KEY_PEM,
-    rsaPublicKeyPem: env.QZ_RSA_PUBLIC_KEY_PEM,
+    rsaPrivateKeyPem: normalizePem(env.QZ_RSA_PRIVATE_KEY_PEM),
+    rsaPublicKeyPem: normalizePem(env.QZ_RSA_PUBLIC_KEY_PEM),
     mlDsaEnabled: env.QZ_ML_DSA_ENABLED,
     mlDsaSeedB64Url: env.QZ_ML_DSA_SEED_B64URL,
     environment: env.QZ_ENVIRONMENT,
@@ -638,6 +640,7 @@ export async function buildApp({ env, redisClient, fetchImpl = fetch }: BuildApp
 
   if (env.DEMO_MODE) {
     registerFrontendCompatRoutes(app);
+    registerDemoCustomerRoutes(app, env);
   }
 
   app.post("/api/session/init", async (request, reply) => {

@@ -39,21 +39,6 @@ export default function QuickActions({ creditCardOutstanding, creditCardMin }) {
             </p>
           </div>
         </button>
-
-        <button
-          onClick={() => navigate('/debit-card')}
-          className="w-full flex items-center gap-3 p-3 rounded-lg border border-bank-border hover:border-emerald-500 hover:bg-emerald-50 transition-colors group"
-        >
-          <div className="w-9 h-9 bg-emerald-100 rounded-lg flex items-center justify-center group-hover:bg-emerald-200 transition-colors">
-            <svg className="w-5 h-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7h16M4 11h16M4 17h8" />
-            </svg>
-          </div>
-          <div className="text-left">
-            <p className="text-sm font-semibold text-bank-text">Debit Card Payment</p>
-            <p className="text-xs text-bank-muted">Device-bound protected debit flow</p>
-          </div>
-        </button>
       </div>
     </div>
   );

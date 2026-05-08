@@ -35,7 +35,7 @@
   }
 
   .sidebar-link.active {
-    @apply text-blue-700 bg-blue-50 font-semibold border-l-4 border-blue-700 rounded-l-none;
+    @apply text-primary bg-primary/10 font-semibold border-l-4 border-primary rounded-l-none;
   }
 
   .kpi-card {
@@ -87,7 +87,7 @@
 ::-webkit-scrollbar-thumb:hover { background: #737686; }
 
 /* OTP input focus ring */
-.otp-input:focus { box-shadow: 0 0 0 2px #004ac6; }
+.otp-input:focus { box-shadow: 0 0 0 2px #f97316; }
 
 /* Animated pulse for live indicators */
 @keyframes pulse-dot {

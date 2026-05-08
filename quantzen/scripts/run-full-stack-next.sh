@@ -96,7 +96,7 @@ if port_in_use "$CUSTOMER_FRONTEND_PORT"; then
 fi
 
 echo "[INFO] Starting full stack (backend + new control panel + customer frontend)..."
-DEFAULT_CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173,http://0.0.0.0:5173,http://localhost:5174,http://127.0.0.1:5174,http://0.0.0.0:5174,http://localhost:5176,http://127.0.0.1:5176,http://0.0.0.0:5176,http://localhost:5177,http://127.0.0.1:5177,http://0.0.0.0:5177,http://localhost:5199,http://127.0.0.1:5199"
+DEFAULT_CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173,http://0.0.0.0:5173,http://localhost:5174,http://127.0.0.1:5174,http://0.0.0.0:5174,http://localhost:5176,http://127.0.0.1:5176,http://0.0.0.0:5176,http://localhost:5177,http://127.0.0.1:5177,http://0.0.0.0:5177,http://localhost:5180,http://127.0.0.1:5180,http://0.0.0.0:5180,http://localhost:5199,http://127.0.0.1:5199"
 EFFECTIVE_CORS_ORIGINS="${QZ_CORS_ALLOWED_ORIGINS:-$DEFAULT_CORS_ORIGINS}"
 REQUIRED_CORS_ORIGINS=(
   "http://localhost:5173"
@@ -111,6 +111,9 @@ REQUIRED_CORS_ORIGINS=(
   "http://localhost:5177"
   "http://127.0.0.1:5177"
   "http://0.0.0.0:5177"
+  "http://localhost:5180"
+  "http://127.0.0.1:5180"
+  "http://0.0.0.0:5180"
   "http://localhost:5199"
   "http://127.0.0.1:5199"
 )

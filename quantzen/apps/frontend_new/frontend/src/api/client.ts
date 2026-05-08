@@ -7,7 +7,7 @@ export type ApiEnvelope<T = unknown> = {
 };
 
 type ImportMetaWithEnv = ImportMeta & { env?: Record<string, unknown> };
-const API_BASE_URL = String((import.meta as ImportMetaWithEnv).env?.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
+const API_BASE_URL = String((import.meta as ImportMetaWithEnv).env?.VITE_API_BASE_URL ?? 'http://localhost:4001').trim().replace(/\/+$/, '');
 
 function buildRequestId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {

@@ -270,6 +270,61 @@ export async function updatePolicyConfig(policy: PolicyConfig) {
   });
 }
 
+export type MpinProtectionPolicy = {
+  policyId: string;
+  name: string;
+  enabled: boolean;
+  version: number;
+  activatedBy: string | null;
+  activatedAt: string | null;
+  metadata: Record<string, unknown>;
+  stats: {
+    vulnerable: number;
+    resetRequired: number;
+    protected: number;
+  };
+};
+
+export async function fetchMpinProtectionPolicy() {
+  return request<{ request_id: string; policy: MpinProtectionPolicy }>("/api/control/policies/mpin-protection");
+}
+
+export async function enableMpinProtectionPolicy() {
+  return request<{ request_id: string; policy: MpinProtectionPolicy }>("/api/control/policies/mpin-protection/enable", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-qz-admin-key": adminKey },
+    body: JSON.stringify({})
+  });
+}
+
+export async function disableMpinProtectionPolicy() {
+  return request<{ request_id: string; policy: MpinProtectionPolicy }>("/api/control/policies/mpin-protection/disable", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-qz-admin-key": adminKey },
+    body: JSON.stringify({})
+  });
+}
+
+export type DemoAttackSecurityEvent = {
+  id: number;
+  type: string;
+  customerId: string;
+  status: "success" | "blocked";
+  guessedMpin: string | null;
+  probability: number;
+  iterations: number;
+  durationMs: number;
+  sourceIp: string | null;
+  reason: string;
+  createdAt: string;
+};
+
+export async function fetchRecentSecurityEvents(limit = 20) {
+  return request<{ request_id: string; events: DemoAttackSecurityEvent[] }>(
+    `/api/control/security-events/recent?limit=${encodeURIComponent(String(limit))}`
+  );
+}
+
 export async function rollbackPolicyConfig(historyId: string) {
   if (!adminKey) {
     throw new Error("VITE_QZ_ADMIN_API_KEY not configured");

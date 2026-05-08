@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type AuthStep = 'login' | 'register' | '2fa' | 'device-trust' | 'dashboard' | 'pending-approval';
 export type UserRole = 'super-admin' | 'admin' | null;
@@ -169,9 +168,7 @@ interface AppState {
 }
 
 // ─── Store ───────────────────────────────────────────────────────────────────
-export const useAppStore = create<AppState>()(
-  persist(
-    (set, get) => ({
+export const useAppStore = create<AppState>((set, get) => ({
   authStep: 'login',
   userRole: null,
   userEmail: '',
@@ -308,29 +305,4 @@ export const useAppStore = create<AppState>()(
   addTransaction: (t) => set((s) => ({
     transactions: [{ ...t, id: `TX_${Date.now()}_NEW` }, ...s.transactions],
   })),
-    }),
-    {
-      name: "qk-control-panel-store",
-      version: 2,
-      storage: createJSONStorage(() => localStorage),
-      migrate: (persistedState) => {
-        const state = (persistedState ?? {}) as Partial<AppState>;
-        return {
-          ...state,
-          authStep: "login" as AuthStep,
-          userRole: null as UserRole,
-          userEmail: "",
-          userName: "",
-          userPermissions: []
-        };
-      },
-      partialize: (state) => ({
-        pendingAdmins: state.pendingAdmins,
-        approvedAdmins: state.approvedAdmins,
-        balance: state.balance,
-        ccOutstanding: state.ccOutstanding,
-        transactions: state.transactions
-      })
-    }
-  )
-);
+}));

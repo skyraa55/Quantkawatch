@@ -4,19 +4,19 @@ import { useAppStore } from '../store';
 const DEMO_ACCOUNTS = [
   {
     label: 'Super Admin',
-    badgeClass: 'bg-amber-100 text-amber-700 border border-amber-200',
+    badgeClass: 'bg-yellow-100 text-yellow-700 border border-yellow-200',
     icon: 'shield_with_heart',
-    iconBg: 'bg-amber-50',
-    iconColor: 'text-amber-600',
+    iconBg: 'bg-yellow-50',
+    iconColor: 'text-yellow-600',
     email: 'superadmin@quantkawach.io',
     password: 'SuperAdmin@2026',
     access: 'Full access + Admin Management panel',
   },
   {
     label: 'Admin – Risk Manager',
-    badgeClass: 'bg-blue-50 text-blue-700 border border-blue-100',
+    badgeClass: 'bg-primary/10 text-primary border border-primary/20',
     icon: 'manage_accounts',
-    iconBg: 'bg-blue-50',
+    iconBg: 'bg-primary/10',
     iconColor: 'text-primary',
     email: 'ankit.verma@securepay.in',
     password: 'Admin@1234',
@@ -70,7 +70,7 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen w-full">
       {/* LEFT: Brand section */}
-      <section className="hidden lg:flex flex-col justify-between w-[45%] p-14 relative overflow-hidden bg-primary text-on-primary">
+      <section className="hidden lg:flex flex-col justify-between w-[45%] p-14 relative overflow-hidden bg-gradient-to-r from-primary to-primary-container text-on-primary">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-primary-fixed to-transparent blur-3xl" />
           <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-secondary-fixed to-transparent blur-3xl" />
@@ -78,7 +78,7 @@ export default function LoginPage() {
 
         {/* Logo */}
         <div className="relative z-10 flex items-center gap-4">
-          <img src="/logo.png" alt="QuantKawach" className="h-14 w-auto object-contain rounded-xl" />
+          <img src="/logo.png" alt="QuantKawach" className="h-14 w-auto object-contain rounded-2xl" />
         </div>
 
         {/* Tagline */}
@@ -101,7 +101,7 @@ export default function LoginPage() {
             { icon: 'key', label: 'Post-quantum key management' },
             { icon: 'verified_user', label: 'Real-time threat intelligence' },
           ].map(f => (
-            <div key={f.label} className="flex items-center gap-3 bg-on-primary/5 border border-on-primary/10 rounded-xl px-4 py-3 backdrop-blur-sm">
+            <div key={f.label} className="flex items-center gap-3 bg-on-primary/5 border border-on-primary/10 rounded-2xl px-4 py-3 backdrop-blur-sm">
               <span className="material-symbols-outlined text-secondary-fixed-dim" style={{ fontSize: 20, fontVariationSettings: "'FILL' 1" }}>{f.icon}</span>
               <span className="text-sm font-semibold text-on-primary/90">{f.label}</span>
             </div>
@@ -119,24 +119,24 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
 
           {/* ── Demo Credentials Panel ── */}
-          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/60 overflow-hidden shadow-sm">
+          <div className="mb-6 rounded-2xl border border-yellow-200 bg-yellow-50/60 overflow-hidden shadow-sm">
             <button
               type="button"
               onClick={() => setDemoOpen(!demoOpen)}
               className="w-full flex items-center justify-between px-4 py-3 text-left"
             >
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-amber-600" style={{ fontSize: 18, fontVariationSettings: "'FILL' 1" }}>experiment</span>
-                <span className="text-xs font-black text-amber-800 uppercase tracking-widest">Demo Mode — Test Accounts</span>
+                <span className="material-symbols-outlined text-yellow-600" style={{ fontSize: 18, fontVariationSettings: "'FILL' 1" }}>experiment</span>
+                <span className="text-xs font-black text-yellow-800 uppercase tracking-widest">Demo Mode — Test Accounts</span>
               </div>
-              <span className="material-symbols-outlined text-amber-600" style={{ fontSize: 18 }}>
+              <span className="material-symbols-outlined text-yellow-600" style={{ fontSize: 18 }}>
                 {demoOpen ? 'expand_less' : 'expand_more'}
               </span>
             </button>
 
             {demoOpen && (
-              <div className="px-4 pb-4 space-y-2 border-t border-amber-200/60 pt-3">
-                <p className="text-[11px] text-amber-700 font-medium leading-relaxed mb-3">
+              <div className="px-4 pb-4 space-y-2 border-t border-yellow-200/60 pt-3">
+                <p className="text-[11px] text-yellow-700 font-medium leading-relaxed mb-3">
                   Click any account to autofill credentials, then sign in.
                 </p>
                 {DEMO_ACCOUNTS.map((acc) => (
@@ -144,29 +144,29 @@ export default function LoginPage() {
                     key={acc.email}
                     type="button"
                     onClick={() => autofill(acc)}
-                    className="w-full flex items-center gap-3 bg-white hover:bg-amber-50 border border-amber-100 hover:border-amber-300 rounded-xl p-3 text-left transition-all group"
+                    className="w-full flex items-center gap-3 bg-white hover:bg-yellow-50 border border-yellow-100 hover:border-yellow-300 rounded-2xl p-3 text-left transition-all group"
                   >
                     <div className={`${acc.iconBg} p-2 rounded-lg flex-shrink-0`}>
                       <span className={`material-symbols-outlined ${acc.iconColor}`} style={{ fontSize: 18, fontVariationSettings: "'FILL' 1" }}>{acc.icon}</span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-                        <span className="text-xs font-black text-slate-800">{acc.label}</span>
+                        <span className="text-xs font-black text-gray-800">{acc.label}</span>
                         <span className={`text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full border ${acc.badgeClass}`}>
                           {acc.label.startsWith('Super') ? 'Super Admin' : 'Admin'}
                         </span>
                       </div>
-                      <p className="text-[10px] text-slate-400 font-mono truncate">{acc.email}</p>
-                      <p className="text-[10px] text-slate-500 leading-relaxed mt-0.5 line-clamp-1">{acc.access}</p>
+                      <p className="text-[10px] text-gray-400 font-mono truncate">{acc.email}</p>
+                      <p className="text-[10px] text-gray-500 leading-relaxed mt-0.5 line-clamp-1">{acc.access}</p>
                     </div>
-                    <span className="material-symbols-outlined text-slate-300 group-hover:text-amber-500 transition-colors flex-shrink-0" style={{ fontSize: 16 }}>
+                    <span className="material-symbols-outlined text-gray-300 group-hover:text-yellow-500 transition-colors flex-shrink-0" style={{ fontSize: 16 }}>
                       login
                     </span>
                   </button>
                 ))}
                 <div className="flex items-start gap-2 pt-2">
-                  <span className="material-symbols-outlined text-slate-400 shrink-0" style={{ fontSize: 13 }}>info</span>
-                  <p className="text-[10px] text-slate-400 leading-relaxed">
+                  <span className="material-symbols-outlined text-gray-400 shrink-0" style={{ fontSize: 13 }}>info</span>
+                  <p className="text-[10px] text-gray-400 leading-relaxed">
                     Two pending admin requests (Rahul Sharma, Priya Mehta) are pre-seeded in the Admin Management panel. 2FA accepts any 6 digits.
                   </p>
                 </div>
@@ -180,7 +180,7 @@ export default function LoginPage() {
             <p className="text-on-surface-variant font-medium text-sm">Access your secure vault and monitoring tools.</p>
           </div>
 
-          <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-modal border border-outline-variant/10">
+          <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-modal border border-gray-100">
             <form className="space-y-5" onSubmit={handleSubmit}>
               {/* Email */}
               <div>
@@ -188,7 +188,7 @@ export default function LoginPage() {
                   Email or User ID
                 </label>
                 <div className="relative">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" style={{fontSize: 18}}>mail</span>
+                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" style={{fontSize: 18}}>mail</span>
                   <input
                     id="email"
                     type="email"
@@ -209,7 +209,7 @@ export default function LoginPage() {
                   </button>
                 </div>
                 <div className="relative">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" style={{fontSize: 18}}>lock</span>
+                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" style={{fontSize: 18}}>lock</span>
                   <input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
@@ -218,7 +218,7 @@ export default function LoginPage() {
                     className="input-field pl-11 pr-12 text-sm"
                     placeholder="••••••••"
                   />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-slate-700 transition-colors">
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition-colors">
                     <span className="material-symbols-outlined" style={{fontSize: 18}}>{showPassword ? 'visibility_off' : 'visibility'}</span>
                   </button>
                 </div>
@@ -226,7 +226,7 @@ export default function LoginPage() {
 
               {/* Error */}
               {error && (
-                <div className="flex items-start gap-2 text-sm text-error font-medium bg-error-container/30 px-4 py-3 rounded-xl border border-error/10">
+                <div className="flex items-start gap-2 text-sm text-error font-medium bg-error-container/30 px-4 py-3 rounded-2xl border border-error/10">
                   <span className="material-symbols-outlined shrink-0" style={{fontSize: 16}}>error</span>
                   <span>{error}</span>
                 </div>
@@ -234,7 +234,7 @@ export default function LoginPage() {
 
               {/* Remember me */}
               <div className="flex items-center gap-3 py-1">
-                <input id="remember" type="checkbox" className="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20" />
+                <input id="remember" type="checkbox" className="w-4 h-4 rounded border-gray-100 text-primary focus:ring-primary/20" />
                 <label htmlFor="remember" className="text-sm font-medium text-on-surface-variant select-none">
                   Remember me for 30 days
                 </label>
@@ -256,21 +256,21 @@ export default function LoginPage() {
             {/* Divider */}
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-outline-variant/20" />
+                <div className="w-full border-t border-gray-100/20" />
               </div>
               <div className="relative flex justify-center text-xs uppercase tracking-[0.2em] font-black">
-                <span className="bg-surface-container-lowest px-4 text-outline/60">OR</span>
+                <span className="bg-surface-container-lowest px-4 text-gray-400/60">OR</span>
               </div>
             </div>
 
             {/* SSO Options */}
             <div className="grid grid-cols-2 gap-3">
-              <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-outline-variant/20 bg-surface hover:bg-surface-container-low transition-colors group text-sm">
-                <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors" style={{fontSize: 18}}>language</span>
+              <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl border border-gray-100/20 bg-surface hover:bg-surface-container-low transition-colors group text-sm">
+                <span className="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors" style={{fontSize: 18}}>language</span>
                 <span className="font-bold text-on-surface-variant text-xs">SSO</span>
               </button>
-              <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-outline-variant/20 bg-surface hover:bg-surface-container-low transition-colors group text-sm">
-                <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors" style={{fontSize: 18}}>corporate_fare</span>
+              <button className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl border border-gray-100/20 bg-surface hover:bg-surface-container-low transition-colors group text-sm">
+                <span className="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors" style={{fontSize: 18}}>corporate_fare</span>
                 <span className="font-bold text-on-surface-variant text-xs">Enterprise</span>
               </button>
             </div>
@@ -285,16 +285,16 @@ export default function LoginPage() {
                   Apply for access
                 </button>
               </p>
-              <p className="text-xs text-slate-400 text-center leading-relaxed">
+              <p className="text-xs text-gray-400 text-center leading-relaxed">
                 Super Admin access is restricted. Contact your system administrator for credentials.
               </p>
             </div>
-            <div className="flex flex-col items-center gap-3 pt-4 border-t border-outline-variant/10">
+            <div className="flex flex-col items-center gap-3 pt-4 border-t border-gray-100">
               <div className="flex items-center gap-2 bg-secondary-container px-4 py-1.5 rounded-full">
                 <span className="material-symbols-outlined text-on-secondary-container" style={{ fontSize: 13, fontVariationSettings: "'FILL' 1" }}>enhanced_encryption</span>
                 <span className="text-[10px] uppercase tracking-widest font-black text-on-secondary-container">Protected by Quantum-Safe Encryption</span>
               </div>
-              <p className="text-[10px] text-outline text-center leading-relaxed">
+              <p className="text-[10px] text-gray-400 text-center leading-relaxed">
                 © 2026 QUANTKAWACH SECURE SYSTEMS.<br />ALL ACCESS IS MONITORED AND AUDITED.
               </p>
             </div>

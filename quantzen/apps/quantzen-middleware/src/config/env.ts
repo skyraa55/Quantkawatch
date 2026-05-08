@@ -76,7 +76,10 @@ const envSchema = z.object({
   QZ_RATE_LIMIT_EXPENSIVE_BURST: z.coerce.number().int().positive().default(4),
   QZ_RATE_LIMIT_KEY_TTL_SECONDS: z.coerce.number().int().positive().default(600),
   QZ_REDIS_KEY_PREFIX: z.string().default("quantzen"),
-  QZ_CONTROL_PLANE_PROTECTION: z.coerce.boolean().default(true)
+  QZ_CONTROL_PLANE_PROTECTION: z.coerce.boolean().default(true),
+  QZ_DEMO_CUSTOMER_DB_PATH: z.string().default("/tmp/quantzen-demo-customers.sqlite"),
+  ENABLE_WEAK_MPIN_DEMO: z.coerce.boolean().default(false),
+  ENABLE_DEMO_ATTACK: z.coerce.boolean().default(false)
 });
 
 export type AppEnv = z.infer<typeof envSchema> & {

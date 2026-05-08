@@ -115,6 +115,9 @@ services:
       QZ_REDIS_KEY_PREFIX: ${QZ_REDIS_KEY_PREFIX:-quantzen}
       QZ_RATE_LIMIT_KEY_TTL_SECONDS: ${QZ_RATE_LIMIT_KEY_TTL_SECONDS:-600}
       DEMO_MODE: ${DEMO_MODE:-true}
+      ENABLE_WEAK_MPIN_DEMO: ${ENABLE_WEAK_MPIN_DEMO:-false}
+      ENABLE_DEMO_ATTACK: ${ENABLE_DEMO_ATTACK:-false}
+      QZ_DEMO_CUSTOMER_DB_PATH: ${QZ_DEMO_CUSTOMER_DB_PATH:-/app/config/quantzen-demo-customers.sqlite}
       QZ_ENVIRONMENT: ${QZ_ENVIRONMENT:-local}
       QZ_POLICY_CONFIG_PATH: /app/config/policies.json
       QZ_POLICY_HISTORY_PATH: /app/config/policy-history.json
@@ -124,7 +127,7 @@ services:
       QZ_DEVICE_REGISTRY_PATH: /app/config/devices.json
       QZ_ML_DSA_ENABLED: ${QZ_ML_DSA_ENABLED:-true}
       QZ_ML_DSA_SEED_B64URL: ${QZ_ML_DSA_SEED_B64URL:-}
-      QZ_CORS_ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://0.0.0.0:5173,http://localhost:5174,http://127.0.0.1:5174,http://0.0.0.0:5174,http://localhost:5176,http://127.0.0.1:5176,http://0.0.0.0:5176,http://localhost:5177,http://127.0.0.1:5177,http://0.0.0.0:5177,http://localhost:5199,http://127.0.0.1:5199
+      QZ_CORS_ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://0.0.0.0:5173,http://localhost:5174,http://127.0.0.1:5174,http://0.0.0.0:5174,http://localhost:5176,http://127.0.0.1:5176,http://0.0.0.0:5176,http://localhost:5177,http://127.0.0.1:5177,http://0.0.0.0:5177,http://localhost:5180,http://127.0.0.1:5180,http://0.0.0.0:5180,http://localhost:5199,http://127.0.0.1:5199
     ports:
       - "4001:4001"
     volumes:

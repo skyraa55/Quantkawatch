@@ -1,331 +1,221 @@
+import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
 import useBankStore from '../store/bankStore';
-import { formatDate, formatINR } from '../lib/format';
 
 const NAV_ITEMS = [
-  { icon: 'dashboard', label: 'Dashboard', path: '/dashboard' },
-  { icon: 'account_balance_wallet', label: 'Accounts', path: '/accounts' },
-  { icon: 'payments', label: 'Payments', path: '/payments' },
-  { icon: 'credit_card', label: 'Cards', path: '/cards' },
-  { icon: 'receipt_long', label: 'Bills', path: '/bills' },
-  { icon: 'finance_mode', label: 'Loans', path: '/loans' },
-  { icon: 'settings', label: 'Settings', path: '/settings' },
+  { icon: 'dashboard',      label: 'Dashboard',    path: '/dashboard'    },
+  { icon: 'account_balance', label: 'Accounts',     path: '/accounts'     },
+  { icon: 'receipt_long',   label: 'Transactions', path: '/transactions' },
+  { icon: 'payments',       label: 'Payments',     path: '/payments'     },
+  { icon: 'credit_card',    label: 'Cards',        path: '/cards'        },
+  { icon: 'person',         label: 'Profile',      path: '/profile'      },
 ];
 
-const MOBILE_ITEMS = NAV_ITEMS.filter((item) =>
-  ['/dashboard', '/payments', '/cards', '/bills', '/settings'].includes(item.path)
-);
+const BOTTOM_NAV = [
+  { icon: 'dashboard',    label: 'Home',      path: '/dashboard'    },
+  { icon: 'swap_horiz',   label: 'Transfers', path: '/payments'     },
+  { icon: 'mail',         label: 'Activity',  path: '/transactions' },
+  { icon: 'credit_card',  label: 'Cards',     path: '/cards'        },
+  { icon: 'person',       label: 'Account',   path: '/accounts'     },
+];
 
 function Icon({ name, filled = false, className = '' }) {
   return (
-    <span className={`material-symbols-outlined ${filled ? 'material-symbols-filled' : ''} ${className}`}>
+    <span className={`material-symbols-outlined select-none ${filled ? 'material-symbols-filled' : ''} ${className}`}>
       {name}
     </span>
   );
 }
 
-function DefaultRightRail({ balance, transactions, creditCard, billers }) {
-  const recentSpend = transactions
-    .filter((txn) => Date.now() - new Date(txn.createdAt).getTime() < 30 * 24 * 60 * 60 * 1000)
-    .reduce((sum, txn) => sum + txn.amount, 0);
-
-  const foodSpend = transactions
-    .filter((txn) => /gift|grocer|food|restaurant/i.test(txn.remarks || ''))
-    .reduce((sum, txn) => sum + txn.amount, 0);
-
-  const nextBill = [...billers].sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate))[0];
-  const utilization = Math.round((creditCard.outstanding / creditCard.limit) * 100);
-
-  return (
-    <div className="space-y-4">
-      <section className="rounded-[28px] border border-white/60 bg-white/80 p-5 shadow-card backdrop-blur-xl">
-        <div className="mb-4 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-400">Live Summary</p>
-            <h3 className="font-headline text-xl font-extrabold text-slate-900">Today&apos;s pulse</h3>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-primary-container">
-            <Icon name="monitoring" className="text-xl" />
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          <div className="rounded-2xl bg-slate-50 p-4">
-            <p className="text-xs text-slate-500">Available balance</p>
-            <p className="mt-1 text-2xl font-extrabold text-slate-950">{formatINR(balance)}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-2xl bg-blue-50 p-4">
-              <p className="text-slate-500">30 day spend</p>
-              <p className="mt-1 font-bold text-slate-900">{formatINR(recentSpend)}</p>
-            </div>
-            <div className="rounded-2xl bg-emerald-50 p-4">
-              <p className="text-slate-500">Card util.</p>
-              <p className="mt-1 font-bold text-slate-900">{utilization}%</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="rounded-[28px] border border-slate-200/70 bg-slate-950 p-5 text-white shadow-card-lg">
-        <div className="mb-3 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10">
-            <Icon name="auto_awesome" className="text-xl text-blue-200" />
-          </div>
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-blue-200/80">AI Insight</p>
-            <h3 className="font-headline text-lg font-bold">Spending pattern</h3>
-          </div>
-        </div>
-        <p className="text-sm leading-6 text-slate-200">
-          {foodSpend > 0
-            ? `You spent ${formatINR(foodSpend)} on social and food-related transfers recently.`
-            : 'Your spending is healthy this week. Large transfers are clustered around bills and repayments.'}
-        </p>
-      </section>
-
-      <section className="rounded-[28px] border border-white/60 bg-white/80 p-5 shadow-card backdrop-blur-xl">
-        <div className="mb-4 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-400">Upcoming</p>
-            <h3 className="font-headline text-lg font-bold text-slate-900">Watchlist</h3>
-          </div>
-          <Link
-            to="/transactions"
-            className="text-xs font-semibold text-primary-container transition hover:text-primary"
-          >
-            View History
-          </Link>
-        </div>
-
-        <div className="space-y-3 text-sm">
-          {nextBill && (
-            <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
-              <p className="font-semibold text-slate-900">{nextBill.name}</p>
-              <p className="mt-1 text-slate-500">
-                Due {new Date(nextBill.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-              </p>
-              <p className="mt-2 font-bold text-slate-900">{formatINR(nextBill.amount)}</p>
-            </div>
-          )}
-          <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
-            <p className="font-semibold text-slate-900">Last card activity</p>
-            <p className="mt-1 text-slate-500">{transactions[0] ? formatDate(transactions[0].createdAt) : 'No activity yet'}</p>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-export default function AppLayout({
-  children,
-  title,
-  eyebrow,
-  actions,
-  rightRail,
-  contentClassName = '',
-}) {
-  const location = useLocation();
+export default function AppLayout({ children }) {
   const navigate = useNavigate();
-  const { user, logout, balance, transactions, creditCard, billers } = useBankStore();
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const location = useLocation();
+  const { user, logout } = useBankStore();
 
-  const firstName = (user?.fullName || 'Ayush').split(' ')[0];
-  const activeItem = NAV_ITEMS.find((item) => location.pathname.startsWith(item.path));
+  const [collapsed, setCollapsed] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
+  useEffect(() => {
+    document.documentElement.classList.remove('dark');
+  }, []);
+
+  const handleLogout = () => { logout(); navigate('/login'); };
+  const initial = (user?.fullName || 'U')[0].toUpperCase();
+
+  // Map route to Title/Eyebrow
+  const getHeaderInfo = () => {
+    const path = location.pathname;
+    if (path.startsWith('/dashboard')) return { title: 'Dashboard', eyebrow: 'Overview' };
+    if (path.startsWith('/accounts')) return { title: 'Accounts', eyebrow: 'Finance' };
+    if (path.startsWith('/transactions')) return { title: 'Ledger', eyebrow: 'Activity' };
+    if (path.startsWith('/payments')) return { title: 'Payments', eyebrow: 'Transfers' };
+    if (path.startsWith('/cards')) return { title: 'Card Management', eyebrow: 'Cards' };
+    if (path.startsWith('/profile') || path.startsWith('/settings')) return { title: 'Account Settings', eyebrow: 'Profile' };
+    return { title: 'Fakebank', eyebrow: 'Digital Hub' };
   };
 
+  const { title, eyebrow } = getHeaderInfo();
+
   return (
-    <div className="min-h-screen bg-[#eef3f8] text-slate-900">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-[-12rem] top-[-10rem] h-[28rem] w-[28rem] rounded-full bg-blue-200/45 blur-3xl" />
-        <div className="absolute right-[-8rem] top-[6rem] h-[22rem] w-[22rem] rounded-full bg-cyan-200/35 blur-3xl" />
-        <div className="absolute bottom-[-10rem] right-[10%] h-[24rem] w-[24rem] rounded-full bg-emerald-100/50 blur-3xl" />
-      </div>
-
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-white/65 backdrop-blur-2xl">
-        <div className="flex w-full items-center gap-3 px-3 py-3 sm:px-4 lg:px-4">
-          <button
-            onClick={() => setSidebarCollapsed((prev) => !prev)}
-            className="hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white/90 text-slate-600 shadow-card-sm transition hover:bg-slate-100 lg:flex"
-            title={sidebarCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
-          >
-            <Icon name={sidebarCollapsed ? 'left_panel_open' : 'left_panel_close'} className="text-[20px]" />
-          </button>
-
-          <Link to="/dashboard" className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1E3A8A] via-[#2554C7] to-[#34a4ff] text-white shadow-card">
-              <Icon name="account_balance" filled className="text-[23px]" />
+    <div className="flex h-screen w-full bg-[#f8fafc] overflow-hidden font-sans text-slate-900">
+      
+      {/* ── SIDEBAR ── */}
+      <aside 
+        className={`hidden lg:flex flex-col border-r border-slate-200 bg-white transition-all duration-500 ease-in-out relative z-30 ${collapsed ? 'w-20' : 'w-72'}`}
+      >
+        {/* Brand Zone */}
+        <div className={`h-20 flex items-center border-b border-slate-50 shrink-0 transition-all duration-500 ${collapsed ? 'justify-center px-0' : 'px-8'}`}>
+          <Link to="/dashboard" className="flex items-center gap-3.5 overflow-hidden">
+            <div className="h-10 w-10 rounded-[1.25rem] brand-gradient flex items-center justify-center text-white shrink-0 shadow-lg shadow-orange-500/20 active:scale-95 transition-transform">
+              <Icon name="bolt" filled className="text-2xl" />
             </div>
-            <div className="min-w-0">
-              <p className="font-headline text-base font-black tracking-tight text-slate-950">Fake Bank</p>
-              <p className="truncate text-[10px] uppercase tracking-[0.26em] text-slate-400">Personal Command Center</p>
-            </div>
-          </Link>
-
-          <div className="hidden min-w-0 flex-1 items-center lg:flex">
-            <div className="relative w-full max-w-2xl">
-              <Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="search"
-                placeholder="Search payments, beneficiaries, billers"
-                className="w-full rounded-full border border-slate-200/70 bg-white/85 py-2.5 pl-12 pr-4 text-sm text-slate-700 outline-none transition focus:border-primary-container focus:ring-4 focus:ring-blue-100"
-              />
-            </div>
-          </div>
-
-          <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <button className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/60 bg-white/75 text-slate-600 shadow-card-sm transition hover:-translate-y-0.5 hover:text-primary-container">
-              <Icon name="notifications" className="text-[22px]" />
-              <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-rose-500" />
-            </button>
-            <Link
-              to="/settings"
-              className="flex items-center gap-2 rounded-xl border border-white/60 bg-white/80 px-2.5 py-1.5 shadow-card-sm transition hover:-translate-y-0.5"
-            >
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">
-                {firstName.slice(0, 1)}
+            {!collapsed && (
+              <div className="flex flex-col">
+                <span className="font-headline text-[19px] font-black tracking-tight text-slate-900 leading-none">
+                  FAKEBANK
+                </span>
+                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-400 mt-1">
+                  Digital Hub
+                </span>
               </div>
-              <div className="hidden text-left sm:block">
-                <p className="text-sm font-semibold text-slate-900">{user?.fullName || 'Guest User'}</p>
-                <p className="text-xs text-slate-500">{user?.customerId || 'FB-USER'}</p>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <div className="relative mt-5 flex w-full gap-3 px-2 pb-28 pt-[78px] sm:px-3 lg:px-4">
-        <aside
-          className={`sticky top-[78px] hidden h-[calc(100vh-78px)] shrink-0 border-r border-slate-200/70 bg-slate-950 p-3 text-white shadow-card-xl transition-all duration-300 lg:flex lg:flex-col ${
-            sidebarCollapsed ? 'w-[92px]' : 'w-[300px]'
-          }`}
-        >
-          <div className={`mb-5 rounded-2xl border border-white/10 bg-white/5 p-3 ${sidebarCollapsed ? 'text-center' : ''}`}>
-            {sidebarCollapsed ? (
-              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-blue-100">
-                <Icon name="account_balance_wallet" className="text-[20px]" />
-              </div>
-            ) : (
-              <>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-blue-200/70">Workspace</p>
-                <h2 className="mt-2 font-headline text-lg font-black leading-tight">
-                  {firstName}&apos;s bank
-                </h2>
-                <p className="mt-1.5 text-xs text-slate-300">Track balances and move money in one place.</p>
-              </>
             )}
+          </Link>
+        </div>
+
+        {/* Main Nav */}
+        <nav className="flex-1 py-8 px-4 space-y-2 overflow-y-auto custom-scrollbar">
+          {NAV_ITEMS.map((item) => {
+            const active = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`flex items-center h-12 rounded-2xl transition-all duration-300 group relative ${
+                  active 
+                    ? 'bg-slate-900 text-white shadow-xl shadow-slate-200' 
+                    : 'text-slate-400 hover:bg-slate-50 hover:text-slate-900'
+                }`}
+              >
+                <div className={`w-12 flex items-center justify-center shrink-0`}>
+                  <Icon name={item.icon} filled={active} className={`text-[24px] ${active ? 'scale-110' : 'group-hover:scale-110'} transition-transform duration-300`} />
+                </div>
+                {!collapsed && (
+                  <span className="ml-1 text-[14px] font-bold tracking-tight whitespace-nowrap">
+                    {item.label}
+                  </span>
+                )}
+                
+                {active && !collapsed && (
+                  <div className="absolute right-4 h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                )}
+
+                {collapsed && (
+                  <div className="absolute left-full ml-6 px-3 py-2 bg-slate-900 text-white text-[11px] font-black uppercase tracking-widest rounded-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 translate-x-[-10px] group-hover:translate-x-0 shadow-2xl z-50">
+                    {item.label}
+                  </div>
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Bottom Actions */}
+        <div className="p-4 border-t border-slate-50 space-y-2">
+          <button className="flex items-center h-12 w-full rounded-2xl text-slate-400 hover:bg-slate-50 hover:text-slate-900 transition-all group">
+            <div className="w-12 flex items-center justify-center shrink-0">
+              <Icon name="help" className="text-[24px]" />
+            </div>
+            {!collapsed && <span className="ml-1 text-[14px] font-bold tracking-tight">Support</span>}
+          </button>
+          <button onClick={handleLogout} className="flex items-center h-12 w-full rounded-2xl text-slate-400 hover:bg-red-50 hover:text-red-600 transition-all group">
+            <div className="w-12 flex items-center justify-center shrink-0">
+              <Icon name="logout" className="text-[24px]" />
+            </div>
+            {!collapsed && <span className="ml-1 text-[14px] font-bold tracking-tight">Sign Out</span>}
+          </button>
+        </div>
+
+        {/* Toggle Button */}
+        <button 
+          onClick={() => setCollapsed(!collapsed)}
+          className="absolute -right-4 top-16 h-8 w-8 rounded-full bg-white border border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary shadow-lg hover:border-primary/30 transition-all z-40 active:scale-90"
+        >
+          <Icon name={collapsed ? 'chevron_right' : 'chevron_left'} className="text-base" />
+        </button>
+      </aside>
+
+      {/* ── MAIN CONTENT ── */}
+      <div className="flex-1 flex flex-col min-w-0 relative">
+        
+        {/* Top Header */}
+        <header className="h-16 md:h-20 border-b border-slate-50 bg-white/80 backdrop-blur-xl flex items-center justify-between px-4 md:px-8 shrink-0 z-20 sticky top-0">
+          <div className="flex items-center gap-4">
+            <div className="flex flex-col">
+              <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 mb-0.5 md:mb-1">{eyebrow}</span>
+              <h1 className="text-lg md:text-xl font-black text-slate-900 tracking-tight leading-none">{title}</h1>
+            </div>
           </div>
 
-          <nav className="space-y-1">
+          {/* Center Navigation Tabs (Desktop only) */}
+          <nav className="hidden xl:flex items-center gap-1 bg-slate-50 p-1 rounded-2xl border border-slate-100">
             {NAV_ITEMS.map((item) => {
-              const active = location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+              const active = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
               return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  title={item.label}
-                  className={`group flex items-center rounded-xl px-3 py-2.5 text-sm transition ${
-                    active
-                      ? 'bg-white text-slate-950 shadow-card'
-                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                  }`}
+                <Link 
+                  key={item.path} 
+                  to={item.path} 
+                  className={`px-5 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${active ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-400 hover:text-slate-900'}`}
                 >
-                  <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${active ? 'bg-blue-50 text-primary-container' : 'bg-white/5 text-slate-300'} ${sidebarCollapsed ? 'mx-auto' : ''}`}>
-                    <Icon name={item.icon} filled={active} className="text-[22px]" />
-                  </div>
-                  {!sidebarCollapsed && (
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold">{item.label}</p>
-                      <p className={`text-xs ${active ? 'text-slate-500' : 'text-slate-400'}`}>
-                        {item.label === 'Payments' ? 'UPI, IMPS, NEFT, RTGS' : item.label === 'Cards' ? 'Freeze, limits, activity' : 'Manage your banking flow'}
-                      </p>
-                    </div>
-                  )}
+                  {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-auto space-y-3">
-            {!sidebarCollapsed && (
-              <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-400 p-3.5 text-white">
-                <p className="text-[10px] uppercase tracking-[0.22em] text-blue-100/80">Simulator Mode</p>
-                <p className="mt-1.5 text-xs font-semibold">Realtime-feeling UI with local playback.</p>
-              </div>
-            )}
-            <button
-              onClick={handleLogout}
-              title="Logout"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
-            >
-              <Icon name="logout" className="text-lg" />
-              {!sidebarCollapsed && 'Logout'}
+          <div className="flex items-center gap-2 md:gap-4">
+            <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-50 border border-slate-100">
+              <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Secure Session</span>
+            </div>
+
+            <button className="h-10 w-10 md:h-12 md:w-12 flex items-center justify-center rounded-2xl text-slate-400 hover:bg-slate-50 hover:text-slate-900 transition-all relative group shadow-sm bg-white border border-slate-100">
+              <Icon name="notifications" className="text-[20px] md:text-[24px] group-hover:rotate-12 transition-transform" />
+              <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-primary border-2 border-white shadow-sm" />
             </button>
-          </div>
-        </aside>
 
-        <main className="min-w-0 flex-1">
-          {(title || eyebrow || actions) && (
-            <section className="mb-6 rounded-[30px] border border-white/60 bg-white/75 p-5 shadow-card backdrop-blur-xl sm:p-6">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  {eyebrow && (
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-400">{eyebrow}</p>
-                  )}
-                  {title && (
-                    <h1 className="mt-2 font-headline text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-                      {title}
-                    </h1>
-                  )}
-                  <p className="mt-2 text-[13px] text-slate-500">
-                    {activeItem?.label || 'Overview'} workspace for {user?.fullName || 'your profile'}.
-                  </p>
-                </div>
-                {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+            <div className="h-8 md:h-10 w-px bg-slate-100 mx-1 md:mx-2" />
+
+            <Link to="/profile" className="flex items-center gap-3 pl-1 md:pl-2 group">
+              <div className="flex flex-col items-end hidden xs:flex transition-transform group-hover:-translate-x-1">
+                <span className="text-xs md:text-sm font-black text-slate-900 leading-none">{user?.fullName || 'User'}</span>
+                <span className="text-[9px] md:text-[10px] font-black text-primary mt-1 md:mt-1.5 uppercase tracking-widest leading-none">Elite Member</span>
               </div>
-            </section>
-          )}
+              <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-gradient-to-br from-slate-800 to-black text-white flex items-center justify-center font-black shadow-xl border border-white/10 text-base md:text-lg group-hover:scale-105 transition-all group-hover:shadow-primary/20">
+                {initial}
+              </div>
+            </Link>
+          </div>
+        </header>
 
-          <div className={contentClassName || ''}>{children}</div>
+        {/* Content Area */}
+        <main className="flex-1 overflow-y-auto p-4 md:p-8 pb-28 lg:pb-10 bg-[#f8fafc]/50">
+          <div key={location.pathname} className="w-full animate-fade-up">
+            {children}
+          </div>
         </main>
 
-        <aside className="sticky top-[108px] hidden h-fit w-[320px] shrink-0 xl:block">
-          {rightRail || (
-            <DefaultRightRail
-              balance={balance}
-              transactions={transactions}
-              creditCard={creditCard}
-              billers={billers}
-            />
-          )}
-        </aside>
-      </div>
-
-      <nav className="fixed inset-x-3 bottom-3 z-50 rounded-[30px] border border-white/70 bg-white/80 p-2 shadow-card-lg backdrop-blur-xl lg:hidden">
-        <div className="grid grid-cols-5 gap-1">
-          {MOBILE_ITEMS.map((item) => {
-            const active = location.pathname.startsWith(item.path);
+        {/* Mobile Bottom Nav */}
+        <nav className="fixed bottom-0 inset-x-0 h-16 md:h-20 bg-white/95 backdrop-blur-xl border-t border-slate-50 lg:hidden flex items-center justify-around px-2 z-50 safe-area-inset-bottom shadow-[0_-10px_30px_rgba(0,0,0,0.02)]">
+          {BOTTOM_NAV.map((item) => {
+            const active = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
             return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`flex flex-col items-center justify-center rounded-[22px] px-2 py-3 text-[11px] font-semibold ${
-                  active ? 'bg-slate-950 text-white' : 'text-slate-500'
-                }`}
-              >
-                <Icon name={item.icon} filled={active} className="text-[22px]" />
-                <span className="mt-1">{item.label}</span>
+              <Link key={item.path} to={item.path} className={`flex flex-col items-center justify-center gap-1 min-w-[64px] transition-all active:scale-90 ${active ? 'text-primary' : 'text-slate-400'}`}>
+                <Icon name={item.icon} filled={active} className={`text-[22px] md:text-[26px] ${active ? 'drop-shadow-[0_0_8px_rgba(255,91,55,0.2)]' : ''}`} />
+                <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest">{item.label}</span>
               </Link>
             );
           })}
-        </div>
-      </nav>
+        </nav>
+      </div>
     </div>
   );
 }

@@ -23,7 +23,7 @@ export default function SessionTimeoutModal() {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-on-surface/40 backdrop-blur-sm">
-      <div className="w-full max-w-md bg-surface-container-lowest rounded-xl overflow-hidden shadow-modal border border-outline-variant/20">
+      <div className="w-full max-w-md bg-surface-container-lowest rounded-2xl overflow-hidden shadow-modal border border-gray-100/20">
         {/* Urgent header bar */}
         <div className="bg-tertiary-container h-1.5 w-full" />
         <div className="p-10 text-center">
@@ -55,7 +55,7 @@ export default function SessionTimeoutModal() {
             </button>
             <button
               onClick={() => logout()}
-              className="w-full py-4 bg-transparent text-secondary font-semibold hover:bg-secondary-container/30 rounded-xl transition-colors"
+              className="w-full py-4 bg-transparent text-secondary font-semibold hover:bg-secondary-container/30 rounded-2xl transition-colors"
             >
               Sign Out Now
             </button>
@@ -64,7 +64,7 @@ export default function SessionTimeoutModal() {
         {/* Footer */}
         <div className="bg-surface-container-low px-10 py-4 flex justify-center items-center gap-2">
           <span className="material-symbols-outlined text-xs text-outline" style={{ fontSize: 14, fontVariationSettings: "'FILL' 1" }}>verified_user</span>
-          <span className="text-[10px] uppercase tracking-widest font-medium text-slate-400">QuantKawach Protection Active</span>
+          <span className="text-[10px] uppercase tracking-widest font-medium text-gray-400">QuantKawach Protection Active</span>
         </div>
       </div>
     </div>

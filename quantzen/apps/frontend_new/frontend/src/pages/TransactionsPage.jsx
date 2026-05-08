@@ -1,249 +1,142 @@
-import { useEffect, useMemo, useState } from 'react';
-import AppLayout from '../layouts/AppLayout';
+import { useMemo, useState } from 'react';
 import useBankStore from '../store/bankStore';
 import { formatDate, formatINR } from '../lib/format';
-import {
-  monitorReportAdapter,
-  monitorTransactionsAdapter,
-  receiptAdapter,
-  transactionDetailAdapter,
-} from '../api/adapters/frontendCompat';
-import { useToast } from '../hooks/use-toast';
 
-const PAGE_SIZE = 6;
-const NOW_TS = Date.now();
+const PAGE_SIZE = 10;
+
+function Icon({ name, className = '' }) {
+  return <span className={`material-symbols-outlined ${className}`}>{name}</span>;
+}
+
+const TYPE_META = {
+  FUND_TRANSFER: { icon: 'swap_horiz', color: 'bg-blue-50 text-blue-600', label: 'Transfer' },
+  CC_PAYMENT: { icon: 'credit_card', color: 'bg-purple-50 text-purple-600', label: 'Card' },
+  BILL_PAYMENT: { icon: 'receipt_long', color: 'bg-amber-50 text-amber-600', label: 'Bill' },
+};
 
 export default function TransactionsPage() {
-  const { toast } = useToast();
   const { transactions } = useBankStore();
-  const [monitorTransactions, setMonitorTransactions] = useState([]);
-  const [monitorSummary, setMonitorSummary] = useState(null);
-  const [monitorLoaded, setMonitorLoaded] = useState(false);
   const [query, setQuery] = useState('');
   const [type, setType] = useState('ALL');
-  const [minAmount, setMinAmount] = useState('');
-  const [maxAmount, setMaxAmount] = useState('');
-  const [dateRange, setDateRange] = useState('ALL');
   const [page, setPage] = useState(1);
-  const [detailLoading, setDetailLoading] = useState(false);
-  const [selectedTxn, setSelectedTxn] = useState(null);
-  const [selectedDetail, setSelectedDetail] = useState(null);
-  const [selectedReceipt, setSelectedReceipt] = useState(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadMonitorData = async () => {
-      const [txResponse, reportResponse] = await Promise.all([
-        monitorTransactionsAdapter(),
-        monitorReportAdapter(),
-      ]);
-      if (cancelled) return;
-
-      if (txResponse.ok) {
-        const logs = Array.isArray(txResponse.data?.logs) ? txResponse.data.logs : [];
-        setMonitorTransactions(logs.map((entry) => mapMonitorEntry(entry)));
-      } else {
-        setMonitorTransactions([]);
-      }
-
-      if (reportResponse.ok) {
-        setMonitorSummary(reportResponse.data?.summary || null);
-      }
-
-      setMonitorLoaded(true);
-    };
-
-    loadMonitorData().catch(() => {
-      if (!cancelled) {
-        setMonitorLoaded(true);
-      }
-    });
-
-    const timer = setInterval(() => {
-      loadMonitorData().catch(() => {});
-    }, 6000);
-
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, []);
-
-  const sourceTransactions = useMemo(
-    () => (monitorTransactions.length > 0 ? monitorTransactions : transactions),
-    [monitorTransactions, transactions]
-  );
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase();
-    return sourceTransactions.filter((txn) => {
-      const textMatch = !q || `${txn.reference} ${txn.transactionId || ''} ${txn.beneficiary || ''} ${txn.method}`.toLowerCase().includes(q);
+    return transactions.filter((txn) => {
+      const textMatch = !q || `${txn.reference} ${txn.beneficiary || ''} ${txn.method}`.toLowerCase().includes(q);
       const typeMatch = type === 'ALL' || txn.type === type;
-      const minMatch = !minAmount || txn.amount >= parseFloat(minAmount);
-      const maxMatch = !maxAmount || txn.amount <= parseFloat(maxAmount);
-
-      const txnTime = new Date(txn.createdAt).getTime();
-      const dateMatch =
-        dateRange === 'ALL'
-          ? true
-          : dateRange === '7D'
-          ? NOW_TS - txnTime <= 7 * 24 * 60 * 60 * 1000
-          : NOW_TS - txnTime <= 30 * 24 * 60 * 60 * 1000;
-
-      return textMatch && typeMatch && minMatch && maxMatch && dateMatch;
+      return textMatch && typeMatch;
     });
-  }, [sourceTransactions, query, type, minAmount, maxAmount, dateRange]);
+  }, [transactions, query, type]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const downloadCsv = () => {
     const rows = [
-      ['Date', 'Reference', 'Txn ID', 'Name', 'Type', 'Method', 'Amount', 'Status'],
-      ...filtered.map((txn) => [
-        formatDate(txn.createdAt),
-        txn.reference,
-        txn.transactionId || '',
-        txn.beneficiary || '',
-        txn.type,
-        txn.method,
-        txn.amount.toString(),
-        txn.status,
-      ]),
+      ['Date', 'Reference', 'Name', 'Type', 'Amount', 'Status'],
+      ...filtered.map((t) => [formatDate(t.createdAt), t.reference, t.beneficiary || '', t.type, t.amount, t.status]),
     ];
-    const csv = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `fakebank-transactions-${new Date().toISOString().slice(0, 10)}.csv`;
+    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })),
+      download: `FAKEBANK-${new Date().toISOString().slice(0, 10)}.csv`,
+    });
     a.click();
-    URL.revokeObjectURL(url);
   };
-
-  const loadTransactionContext = async (txn) => {
-    const lookupId = txn.auditId || txn.transactionId || txn.reference;
-    if (!lookupId) return;
-
-    setSelectedTxn(txn);
-    setSelectedDetail(null);
-    setSelectedReceipt(null);
-    setDetailLoading(true);
-
-    const detailResponse = await transactionDetailAdapter(lookupId);
-    if (!detailResponse.ok || !detailResponse.data) {
-      setDetailLoading(false);
-      toast({
-        title: 'Detail unavailable',
-        description: detailResponse.message || 'Unable to load transaction detail for this row.',
-      });
-      return;
-    }
-
-    setSelectedDetail(detailResponse.data);
-
-    const receiptTxId = String(detailResponse.data?.transaction_id || txn.transactionId || '');
-    if (receiptTxId) {
-      const receiptResponse = await receiptAdapter(receiptTxId);
-      if (receiptResponse.ok) {
-        setSelectedReceipt(receiptResponse.data || null);
-      }
-    }
-
-    setDetailLoading(false);
-  };
-
-  useEffect(() => {
-    if (monitorLoaded && monitorTransactions.length === 0) {
-      toast({
-        title: 'Using local history',
-        description: 'Monitor feed unavailable right now, showing local transaction history.',
-      });
-    }
-  }, [monitorLoaded, monitorTransactions.length, toast]);
-
-  const actions = (
-    <button onClick={downloadCsv} className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-      Download CSV
-    </button>
-  );
 
   return (
-    <AppLayout eyebrow="Records" title="Transaction History" actions={actions}>
-      <section className="rounded-[30px] border border-slate-200/70 bg-white/85 p-5 shadow-card">
-        {monitorSummary ? (
-          <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <SummaryTile label="Total" value={monitorSummary.total} />
-            <SummaryTile label="Blocked" value={monitorSummary.blocked} />
-            <SummaryTile label="Authorized" value={monitorSummary.authorized} />
-            <SummaryTile label="Replays" value={monitorSummary.replays} />
+    <div className="space-y-6 md:space-y-8 animate-fade-up">
+      
+      {/* Filter Section */}
+      <section className="bg-white rounded-[2rem] md:rounded-[2.5rem] border border-slate-100 p-4 md:p-6 shadow-sm">
+        <div className="flex flex-col md:flex-row gap-4">
+          <div className="relative flex-1 group">
+            <Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" />
+            <input
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setPage(1); }}
+              placeholder="Search by reference, merchant or method…"
+              className="w-full bg-slate-50 border-2 border-transparent focus:border-primary/20 focus:bg-white rounded-2xl py-3.5 pl-12 pr-4 text-sm font-bold text-slate-900 outline-none transition-all shadow-inner"
+            />
           </div>
-        ) : null}
-
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
-          <input
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setPage(1);
-            }}
-            placeholder="Search name, reference"
-            className="rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-primary-container focus:ring-4 focus:ring-blue-100 md:col-span-2"
-          />
-          <select value={dateRange} onChange={(event) => { setDateRange(event.target.value); setPage(1); }} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm outline-none">
-            <option value="ALL">Date Range: All</option>
-            <option value="7D">Last 7 days</option>
-            <option value="30D">Last 30 days</option>
-          </select>
-          <select value={type} onChange={(event) => { setType(event.target.value); setPage(1); }} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm outline-none">
-            <option value="ALL">Type: All</option>
-            <option value="FUND_TRANSFER">Fund Transfer</option>
-            <option value="CC_PAYMENT">Credit Card Payment</option>
-            <option value="DC_PAYMENT">Debit Card Payment</option>
-            <option value="BILL_PAYMENT">Bill Payment</option>
-          </select>
-          <div className="grid grid-cols-2 gap-2">
-            <input type="number" value={minAmount} onChange={(event) => { setMinAmount(event.target.value); setPage(1); }} placeholder="Min ₹" className="rounded-2xl border border-slate-200 px-3 py-3 text-sm outline-none" />
-            <input type="number" value={maxAmount} onChange={(event) => { setMaxAmount(event.target.value); setPage(1); }} placeholder="Max ₹" className="rounded-2xl border border-slate-200 px-3 py-3 text-sm outline-none" />
+          
+          <div className="flex gap-3">
+            <select 
+              value={type} 
+              onChange={(e) => { setType(e.target.value); setPage(1); }}
+              className="rounded-2xl border-2 border-transparent bg-slate-50 px-6 py-3.5 text-xs font-black uppercase tracking-widest text-slate-600 outline-none hover:bg-slate-100 focus:border-primary/20 focus:bg-white transition-all cursor-pointer"
+            >
+              <option value="ALL">All Activity</option>
+              <option value="FUND_TRANSFER">Transfers</option>
+              <option value="CC_PAYMENT">Card Activity</option>
+              <option value="BILL_PAYMENT">Bill Payments</option>
+            </select>
+            
+            <button onClick={downloadCsv} className="flex items-center gap-2 rounded-2xl bg-slate-900 text-white px-6 py-3.5 text-xs font-black uppercase tracking-widest hover:opacity-90 active:scale-95 transition-all shadow-lg">
+              <Icon name="download" className="text-lg" /> Export
+            </button>
           </div>
         </div>
+      </section>
 
-        <div className="mt-5 overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
+      {/* Transactions Ledger */}
+      <section className="bg-white rounded-[2.5rem] md:rounded-[3rem] border border-slate-100 shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-separate border-spacing-0">
             <thead>
-              <tr className="border-b border-slate-200 text-[11px] uppercase tracking-[0.18em] text-slate-500">
-                <th className="py-3 pr-3">Date</th>
-                <th className="py-3 pr-3">Name</th>
-                <th className="py-3 pr-3">Type</th>
-                <th className="py-3 pr-3">Amount</th>
-                <th className="py-3 pr-3">Status</th>
-                <th className="py-3">Reference</th>
+              <tr className="bg-slate-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                <th className="px-8 py-5">Recipient / Activity</th>
+                <th className="px-8 py-5">Reference</th>
+                <th className="px-8 py-5">Date</th>
+                <th className="px-8 py-5">Type</th>
+                <th className="px-8 py-5">Status</th>
+                <th className="px-8 py-5 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-50">
               {paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-slate-500">No transactions match current filters.</td>
+                  <td colSpan={6} className="py-24 text-center">
+                    <div className="flex flex-col items-center opacity-20">
+                      <Icon name="search_off" className="text-6xl mb-4" />
+                      <p className="text-sm font-black uppercase tracking-widest">No matching activities</p>
+                    </div>
+                  </td>
                 </tr>
               ) : (
                 paginated.map((txn) => {
-                  const canInspect = Boolean(txn.auditId || txn.transactionId);
-                  const selected = selectedTxn?.reference === txn.reference;
+                  const meta = TYPE_META[txn.type] || { icon: 'account_balance_wallet', color: 'bg-slate-100 text-slate-500 ', label: txn.type };
                   return (
-                    <tr
-                      key={txn.auditId || txn.reference}
-                      onClick={() => (canInspect ? loadTransactionContext(txn) : undefined)}
-                      className={`border-b border-slate-100 last:border-none ${canInspect ? 'cursor-pointer hover:bg-slate-50' : ''} ${selected ? 'bg-blue-50/40' : ''}`}
-                    >
-                      <td className="py-3 pr-3 text-slate-500">{formatDate(txn.createdAt)}</td>
-                      <td className="py-3 pr-3 font-medium text-slate-800">{txn.beneficiary || 'Card Payment'}</td>
-                      <td className="py-3 pr-3 text-slate-600">{txn.type}</td>
-                      <td className="py-3 pr-3 font-semibold text-slate-900">{formatINR(txn.amount)}</td>
-                      <td className="py-3 pr-3">
-                        <span className={txn.status === 'SUCCESS' ? 'chip-success' : 'chip-pending'}>{txn.status}</span>
+                    <tr key={txn.reference} className="group hover:bg-slate-50 transition-colors">
+                      <td className="px-8 py-6">
+                        <div className="flex items-center gap-4">
+                          <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${meta.color} group-hover:scale-110 transition-transform shadow-sm`}>
+                            <Icon name={meta.icon} className="text-[20px]" />
+                          </div>
+                          <span className="text-sm font-black text-slate-900">{txn.beneficiary || 'Merchant Payment'}</span>
+                        </div>
                       </td>
-                      <td className="py-3 font-mono text-xs text-slate-500">{txn.reference}</td>
+                      <td className="px-8 py-6">
+                        <span className="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-tighter">{txn.reference}</span>
+                      </td>
+                      <td className="px-8 py-6">
+                        <span className="text-[11px] font-bold text-slate-500">{new Date(txn.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
+                      </td>
+                      <td className="px-8 py-6">
+                        <span className="px-3 py-1 rounded-full bg-slate-100 text-[9px] font-black uppercase tracking-widest text-slate-500">{meta.label}</span>
+                      </td>
+                      <td className="px-8 py-6">
+                        <div className="flex items-center gap-2">
+                          <span className={`h-1.5 w-1.5 rounded-full ${txn.status === 'SUCCESS' ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+                          <span className={`text-[10px] font-black uppercase tracking-widest ${txn.status === 'SUCCESS' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                            {txn.status === 'SUCCESS' ? 'Completed' : 'Pending'}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-8 py-6 text-right">
+                        <span className="text-sm md:text-base font-black text-slate-900">{formatINR(txn.amount)}</span>
+                      </td>
                     </tr>
                   );
                 })
@@ -252,98 +145,30 @@ export default function TransactionsPage() {
           </table>
         </div>
 
-        <div className="mt-5 flex flex-col items-center justify-between gap-3 sm:flex-row">
-          <p className="text-sm text-slate-500">
-            Showing {Math.min((page - 1) * PAGE_SIZE + 1, filtered.length)}-{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
+        {/* Pagination Footer */}
+        <div className="bg-slate-50/50 px-8 py-6 flex items-center justify-between border-t border-slate-100">
+          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+            Showing {Math.min((page - 1) * PAGE_SIZE + 1, filtered.length)} – {Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length} entries
           </p>
-          <div className="flex items-center gap-2">
-            <button
-              disabled={page <= 1}
-              onClick={() => setPage((prev) => Math.max(1, prev - 1))}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 disabled:opacity-50"
+          <div className="flex items-center gap-4">
+            <button 
+              disabled={page <= 1} 
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 hover:text-primary hover:border-primary/30 disabled:opacity-30 transition-all active:scale-90"
             >
-              Prev
+              <Icon name="chevron_left" />
             </button>
-            <span className="text-sm font-semibold text-slate-700">Page {page} / {totalPages}</span>
-            <button
-              disabled={page >= totalPages}
-              onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 disabled:opacity-50"
+            <span className="text-[11px] font-black text-slate-900">{page} / {totalPages}</span>
+            <button 
+              disabled={page >= totalPages} 
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 hover:text-primary hover:border-primary/30 disabled:opacity-30 transition-all active:scale-90"
             >
-              Next
+              <Icon name="chevron_right" />
             </button>
           </div>
         </div>
       </section>
-
-      <section className="mt-5 rounded-[30px] border border-slate-200/70 bg-white/85 p-5 shadow-card">
-        <h3 className="font-headline text-xl font-black text-slate-950">Transaction Detail</h3>
-        {!selectedTxn ? (
-          <p className="mt-3 text-sm text-slate-500">Select a transaction row to inspect decision metadata and receipt.</p>
-        ) : detailLoading ? (
-          <p className="mt-3 text-sm text-slate-500">Loading transaction detail...</p>
-        ) : selectedDetail ? (
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-            <DetailLine label="Transaction ID" value={selectedDetail.transaction_id || '-'} />
-            <DetailLine label="Decision" value={selectedDetail.decision || '-'} />
-            <DetailLine label="Profile" value={selectedDetail.profile || '-'} />
-            <DetailLine label="Algorithm" value={selectedDetail.algorithm_used || '-'} />
-            <DetailLine label="Authorization" value={selectedDetail.authorization_passed ? 'Passed' : 'Failed'} />
-            <DetailLine label="Identity Binding" value={selectedDetail.identity_binding_passed ? 'Passed' : 'Failed'} />
-            <DetailLine label="Session Binding" value={selectedDetail.session_binding_passed ? 'Passed' : 'Failed'} />
-            <DetailLine label="Device Binding" value={selectedDetail.device_binding_passed ? 'Passed' : 'Failed'} />
-            <DetailLine label="Lifecycle" value={selectedDetail.lifecycle_state || '-'} />
-            <DetailLine label="Rejection Reason" value={selectedDetail.rejection_reason || selectedDetail.reason || '-'} />
-            <DetailLine label="Receipt ID" value={selectedDetail.receipt_id || selectedReceipt?.receipt_id || '-'} />
-            <DetailLine label="Service" value={selectedDetail.service_id || '-'} />
-            {selectedReceipt ? <DetailLine label="Receipt Proof" value={selectedReceipt.proof?.type || '-'} /> : null}
-            {selectedReceipt ? <DetailLine label="Receipt Issued At" value={selectedReceipt.issued_at || '-'} /> : null}
-          </div>
-        ) : (
-          <p className="mt-3 text-sm text-slate-500">Detail not available for the selected row.</p>
-        )}
-      </section>
-    </AppLayout>
-  );
-}
-
-function mapMonitorEntry(entry) {
-  const route = String(entry?.route || '');
-  let type = 'FUND_TRANSFER';
-  if (route.includes('/card/debit/pay')) type = 'DC_PAYMENT';
-  else if (route.includes('/card/credit/pay')) type = 'CC_PAYMENT';
-  else if (route.includes('/api/payment') && /bill|power|electric|mobile|dth|water/i.test(String(entry?.beneficiary || entry?.reason || ''))) {
-    type = 'BILL_PAYMENT';
-  }
-
-  return {
-    auditId: String(entry?.id || ''),
-    transactionId: String(entry?.transaction_id || ''),
-    reference: String(entry?.transaction_id || entry?.id || `MON-${Date.now()}`),
-    beneficiary: String(entry?.beneficiary || entry?.service_name || entry?.route || 'Transaction'),
-    type,
-    method: String(entry?.channel || entry?.algorithm_used || 'SYSTEM'),
-    amount: Number(entry?.amount || 0),
-    status: entry?.decision === 'allow' ? 'SUCCESS' : 'BLOCKED',
-    createdAt: String(entry?.created_at || entry?.received_at || new Date().toISOString()),
-    remarks: String(entry?.reason || ''),
-  };
-}
-
-function SummaryTile({ label, value }) {
-  return (
-    <div className="rounded-2xl bg-slate-50 px-4 py-3">
-      <p className="text-xs uppercase tracking-[0.2em] text-slate-500">{label}</p>
-      <p className="mt-1 text-lg font-black text-slate-900">{value ?? '-'}</p>
-    </div>
-  );
-}
-
-function DetailLine({ label, value }) {
-  return (
-    <div className="rounded-2xl bg-slate-50 px-4 py-3">
-      <p className="text-xs uppercase tracking-[0.2em] text-slate-500">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-slate-900">{value || '-'}</p>
     </div>
   );
 }

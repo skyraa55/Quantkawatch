@@ -1,106 +1,94 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import AuthLayout from '../layouts/AuthLayout';
-import { DEMO_CREDENTIALS } from '../data/mockData';
 import { delay } from '../store/bankStore';
 
 export default function OtpPage() {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate   = useNavigate();
+  const location   = useLocation();
   const identifier = location.state?.identifier;
-
-  const [digits, setDigits] = useState(['', '', '', '', '', '']);
-  const [error, setError] = useState('');
+  const [digits, setDigits]   = useState(['', '', '', '']);
+  const [error, setError]     = useState('');
   const [loading, setLoading] = useState(false);
-  const [timer, setTimer] = useState(45);
+  const [timer, setTimer]     = useState(45);
   const refs = useRef([]);
 
-  useEffect(() => {
-    if (!identifier) navigate('/login');
-  }, [identifier, navigate]);
+  const DEMO_OTP = '1234';
 
+  useEffect(() => { if (!identifier) navigate('/login'); }, [identifier, navigate]);
   useEffect(() => {
-    if (timer <= 0) return undefined;
-    const id = setInterval(() => setTimer((prev) => prev - 1), 1000);
+    if (timer <= 0) return;
+    const id = setInterval(() => setTimer((p) => p - 1), 1000);
     return () => clearInterval(id);
   }, [timer]);
 
   const otpValue = useMemo(() => digits.join(''), [digits]);
 
-  const setDigit = (index, rawValue) => {
-    if (!/^\d?$/.test(rawValue)) return;
-    const next = [...digits];
-    next[index] = rawValue;
-    setDigits(next);
-    setError('');
-    if (rawValue && index < 5) refs.current[index + 1]?.focus();
+  const setDigit = (index, raw) => {
+    if (!/^\d?$/.test(raw)) return;
+    const next = [...digits]; next[index] = raw; setDigits(next); setError('');
+    if (raw && index < 3) refs.current[index + 1]?.focus();
   };
+  const handleKeyDown = (i, e) => { if (e.key === 'Backspace' && !digits[i] && i > 0) refs.current[i - 1]?.focus(); };
 
-  const handleKeyDown = (index, event) => {
-    if (event.key === 'Backspace' && !digits[index] && index > 0) {
-      refs.current[index - 1]?.focus();
-    }
-  };
-
-  const verifyOtp = async (event) => {
-    event.preventDefault();
-    if (otpValue.length !== 6) {
-      setError('Enter all 6 digits');
-      return;
-    }
-
-    setLoading(true);
-    await delay(800);
-    setLoading(false);
-
-    if (otpValue !== DEMO_CREDENTIALS.otp) {
-      setError('Invalid OTP. Use demo OTP for simulator login.');
-      return;
-    }
-
+  const verifyOtp = async (e) => {
+    e.preventDefault();
+    if (otpValue.length !== 4) { setError('Enter all 4 digits'); return; }
+    setLoading(true); await delay(1000); setLoading(false);
+    if (otpValue !== DEMO_OTP) { setError('Invalid verification code'); return; }
     navigate('/dashboard');
   };
 
   return (
     <AuthLayout>
-      <div className="mb-8 flex items-center gap-2">
-        <div className="h-1.5 w-14 rounded-full bg-primary-container" />
-        <div className="h-1.5 w-14 rounded-full bg-primary-container" />
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">Step 2 of 2</p>
+      <div className="mb-10 text-center">
+        <h2 className="font-headline text-3xl font-black text-slate-900 mb-2 tracking-tight">Verify Session</h2>
+        <p className="text-sm text-slate-500 font-medium">
+          A security code was sent to <span className="font-bold text-slate-700 underline underline-offset-4 decoration-primary/30">{identifier}</span>
+        </p>
       </div>
 
-      <h2 className="font-headline text-3xl font-black text-slate-950">Enter OTP</h2>
-      <p className="mt-2 text-sm text-slate-600">Confirm your secure session for {identifier || 'customer'}.</p>
-
-      <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-        <p className="font-semibold">Demo OTP: {DEMO_CREDENTIALS.otp}</p>
+      {/* Demo OTP banner */}
+      <div className="mb-10 rounded-2xl border border-blue-100 bg-blue-50/50 p-5 text-[11px] font-bold text-blue-800 leading-relaxed group text-center">
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <p className="font-black uppercase tracking-widest text-blue-700">Simulator OTP</p>
+          <span className="material-symbols-outlined text-[14px] animate-pulse">lock</span>
+        </div>
+        <p className="text-xl font-black tracking-[0.5em] text-blue-900 mb-3 ml-[0.5em]">{DEMO_OTP}</p>
         <button
           type="button"
-          onClick={() => setDigits(DEMO_CREDENTIALS.otp.split(''))}
-          className="mt-1 text-[11px] font-semibold hover:underline"
+          onClick={() => setDigits(DEMO_OTP.split(''))}
+          className="text-[10px] font-black uppercase tracking-widest text-blue-600 hover:underline"
         >
-          Auto-fill OTP
+          Auto-fill OTP →
         </button>
       </div>
 
       {error && (
-        <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">
+        <div className="mb-6 rounded-xl border border-red-100 bg-red-50 p-3 text-xs font-bold text-red-600 text-center">
           {error}
         </div>
       )}
 
-      <form className="mt-6" onSubmit={verifyOtp}>
-        <div className="flex items-center justify-center gap-2 sm:gap-3">
-          {digits.map((digit, index) => (
+      <form onSubmit={verifyOtp} className="space-y-10">
+        <div className="flex items-center justify-center gap-4">
+          {digits.map((digit, i) => (
             <input
-              key={index}
-              ref={(node) => { refs.current[index] = node; }}
+              key={i}
+              ref={(n) => { refs.current[i] = n; }}
               type="text"
+              inputMode="numeric"
               value={digit}
               maxLength={1}
-              onChange={(event) => setDigit(index, event.target.value)}
-              onKeyDown={(event) => handleKeyDown(index, event)}
-              className="h-14 w-11 rounded-2xl border border-slate-200 bg-white text-center text-xl font-bold text-slate-900 outline-none focus:border-primary-container focus:ring-4 focus:ring-blue-100"
+              onChange={(e) => setDigit(i, e.target.value)}
+              onKeyDown={(e) => handleKeyDown(i, e)}
+              className={`h-16 w-14 md:h-20 md:w-16 rounded-2xl border-2 text-center text-3xl font-black outline-none transition-all duration-300 ${
+                error
+                  ? 'border-red-200 bg-red-50 text-red-600'
+                  : digit
+                  ? 'border-primary bg-primary/5 text-slate-900 shadow-xl shadow-orange-500/5'
+                  : 'border-transparent bg-slate-50 text-slate-900 focus:border-primary/30 focus:bg-white focus:shadow-2xl'
+              }`}
             />
           ))}
         </div>
@@ -108,39 +96,30 @@ export default function OtpPage() {
         <button
           type="submit"
           disabled={loading}
-          className="brand-gradient mt-6 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-4 text-sm font-semibold text-white shadow-blue transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
+          className="brand-gradient flex w-full items-center justify-center gap-3 rounded-2xl px-6 py-5 text-sm font-black text-white shadow-orange-lg transition-all hover:scale-[1.01] active:scale-95 disabled:opacity-60"
         >
-          {loading ? (
+          {loading ? 'Verifying...' : (
             <>
-              <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-              </svg>
-              Verifying OTP
-            </>
-          ) : (
-            <>
-              Verify
-              <span className="material-symbols-outlined text-base">verified</span>
+              Verify Session 
+              <span className="material-symbols-outlined text-[20px]">verified</span>
             </>
           )}
         </button>
       </form>
 
-      <div className="mt-4 text-center text-sm text-slate-500">
+      <div className="mt-10 text-center">
         {timer > 0 ? (
-          <p>Resend OTP in {timer}s</p>
+          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center justify-center gap-2">
+            <span className="material-symbols-outlined text-[16px] animate-spin">sync</span>
+            Wait {timer}s for new code
+          </p>
         ) : (
           <button
             type="button"
-            onClick={() => {
-              setTimer(45);
-              setDigits(['', '', '', '', '', '']);
-              refs.current[0]?.focus();
-            }}
-            className="font-semibold text-primary-container hover:underline"
+            onClick={() => { setTimer(45); setDigits(['', '', '', '']); refs.current[0]?.focus(); }}
+            className="text-[10px] font-black text-primary hover:underline uppercase tracking-widest"
           >
-            Resend OTP
+            Resend Verification Code
           </button>
         )}
       </div>

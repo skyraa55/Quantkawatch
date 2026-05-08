@@ -23,6 +23,8 @@ import {
   cardSettingsAdapter,
   updateProfileAdapter,
   updateSecurityAdapter,
+  provisionAdapter,
+  resolveDemoCustomerAdapter,
 } from '../api/adapters/frontendCompat';
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -87,6 +89,7 @@ const useBankStore = create(
       isLoggedIn: false,
       activeCustomerId: null,
       user: null,
+      mpin: null,
       balance: DEMO_USER.balance,
       beneficiaries: DEMO_BENEFICIARIES,
       transactions: DEMO_TRANSACTIONS,
@@ -109,7 +112,8 @@ const useBankStore = create(
           return { ok: false, message: 'Customer ID and password are required.' };
         }
 
-        const loginRes = await loginAdapter(identifier.trim(), password.trim());
+        const normalizedIdentifier = identifier.trim();
+        const loginRes = await loginAdapter(normalizedIdentifier, password.trim());
         if (!loginRes.ok) {
           return { ok: false, message: loginRes.message || 'Invalid customer ID/email or password.' };
         }
@@ -119,7 +123,33 @@ const useBankStore = create(
           return { ok: false, message: 'Login response did not include a customer ID.' };
         }
 
-        const bootstrapRes = await bootstrapAdapter(customerId);
+        let bootstrapRes = await bootstrapAdapter(customerId);
+        if (!bootstrapRes.ok) {
+          const resolved = await resolveDemoCustomerAdapter(normalizedIdentifier || customerId);
+          if (!resolved.ok || !resolved.data?.customer) {
+            return { ok: false, message: bootstrapRes.message || 'Unable to load account data after login.' };
+          }
+
+          const customer = resolved.data.customer;
+          const mobile =
+            customer.phone && String(customer.phone).trim()
+              ? String(customer.phone).trim()
+              : '9000000000';
+
+          const provisionRes = await provisionAdapter({
+            customerId: customer.customerId,
+            fullName: customer.fullName || 'Demo Customer',
+            email: customer.email || `${customer.customerId.toLowerCase()}@demo.local`,
+            mobile,
+            password: password.trim() || 'Demo@1234',
+          });
+          if (!provisionRes.ok) {
+            return { ok: false, message: provisionRes.message || 'Unable to provision customer profile.' };
+          }
+
+          bootstrapRes = await bootstrapAdapter(customer.customerId);
+        }
+
         if (!bootstrapRes.ok) {
           return { ok: false, message: bootstrapRes.message || 'Unable to load account data after login.' };
         }
@@ -178,7 +208,51 @@ const useBankStore = create(
         return { ok: true };
       },
 
+      loginWithCustomerId: async (customerId, identifier = '') => {
+        const targetCustomerId = String(customerId || '').trim();
+        if (!targetCustomerId) {
+          return { ok: false, message: 'Customer ID is required.' };
+        }
+
+        let bootstrapRes = await bootstrapAdapter(targetCustomerId);
+        if (!bootstrapRes.ok) {
+          const resolved = await resolveDemoCustomerAdapter(identifier || targetCustomerId);
+          if (!resolved.ok || !resolved.data?.customer) {
+            return { ok: false, message: 'Demo customer not found' };
+          }
+
+          const customer = resolved.data.customer;
+          const mobile =
+            customer.phone && String(customer.phone).trim()
+              ? String(customer.phone).trim()
+              : '9000000000';
+
+          const provisionRes = await provisionAdapter({
+            customerId: customer.customerId,
+            fullName: customer.fullName || 'Demo Customer',
+            email: customer.email || `${customer.customerId.toLowerCase()}@demo.local`,
+            mobile,
+            password: 'Demo@1234',
+          });
+          if (!provisionRes.ok) {
+            return { ok: false, message: provisionRes.message || 'Unable to provision customer profile.' };
+          }
+
+          bootstrapRes = await bootstrapAdapter(customer.customerId);
+          if (!bootstrapRes.ok) {
+            return { ok: false, message: bootstrapRes.message || 'Unable to load account data after MPIN login.' };
+          }
+        }
+
+        applyBootstrapState(set, get(), bootstrapRes.data, targetCustomerId);
+        return { ok: true };
+      },
+
       logout: () => set({ isLoggedIn: false, activeCustomerId: null, user: null }),
+
+      // Local simulator-only MPIN (no backend endpoint required)
+      setMpin: (pin) => set({ mpin: String(pin || '') }),
+      verifyMpin: (pin) => get().mpin === String(pin || ''),
 
       addBeneficiary: async (beneficiary) => {
         const state = get();
@@ -602,6 +676,7 @@ const useBankStore = create(
         isLoggedIn: state.isLoggedIn,
         activeCustomerId: state.activeCustomerId,
         user: state.user,
+        mpin: state.mpin,
         balance: state.balance,
         beneficiaries: state.beneficiaries,
         transactions: state.transactions,

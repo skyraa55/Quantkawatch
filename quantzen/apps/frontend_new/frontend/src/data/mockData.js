@@ -1,4 +1,4 @@
-// Fake Bank Simulator seed data.
+// FAKEBANK Simulator seed data.
 // Everything is local and intentionally static so the UI can feel real without live APIs.
 
 export const DEMO_CREDENTIALS = {
@@ -15,7 +15,7 @@ export const DEMO_USER = {
   mobile: '9876543210',
   balance: 125000.0,
   accountNumber: '278102345612',
-  branch: 'Fake Bank Digital Branch',
+  branch: 'FAKEBANK Digital Branch',
   lastLoginAt: new Date().toISOString(),
 };
 
@@ -26,6 +26,8 @@ export const DEMO_CREDIT_CARD = {
   dailyLimit: 50000.0,
   frozen: false,
   cardNumber: '**** **** **** 4291',
+  fullCardNumber: '5412 7534 9801 4291',
+  cvv: '•••',
   cardHolder: 'AYUSH RAJ',
   expiryDate: '08/28',
   network: 'World Elite',
@@ -125,7 +127,7 @@ export const DEMO_TRANSACTIONS = [
   {
     reference: 'TXN-FB-00018',
     type: 'CC_PAYMENT',
-    beneficiary: 'Fake Bank Platinum Card',
+    beneficiary: 'FAKEBANK Platinum Card',
     amount: 3500.0,
     method: 'INTERNAL',
     status: 'SUCCESS',
@@ -165,7 +167,7 @@ export const DEMO_TRANSACTIONS = [
   {
     reference: 'TXN-FB-00014',
     type: 'CC_PAYMENT',
-    beneficiary: 'Fake Bank Platinum Card',
+    beneficiary: 'FAKEBANK Platinum Card',
     amount: 5000.0,
     method: 'INTERNAL',
     status: 'SUCCESS',
