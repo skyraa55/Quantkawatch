@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ -f .env ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
+read_env_value() {
+  local key="$1"
+  local file
+  for file in .env.local .env; do
+    if [[ -f "$file" ]]; then
+      sed -n "s/^${key}=//p" "$file" | head -n1
+      return 0
+    fi
+  done
+}
 
 require_cmd() {
   local name="$1"
@@ -21,8 +25,9 @@ require_cmd curl
 require_cmd jq
 
 KONG_ADMIN_URL="${KONG_ADMIN_URL:-http://localhost:8001}"
-INTERNAL_TOKEN="${QZ_INTERNAL_ENFORCEMENT_TOKEN:-}"
-QZ_ENV="${QZ_ENVIRONMENT:-local}"
+INTERNAL_TOKEN="${QZ_INTERNAL_ENFORCEMENT_TOKEN:-$(read_env_value QZ_INTERNAL_ENFORCEMENT_TOKEN)}"
+QZ_ENV="${QZ_ENVIRONMENT:-$(read_env_value QZ_ENVIRONMENT)}"
+QZ_ENV="${QZ_ENV:-local}"
 
 if [[ -z "$INTERNAL_TOKEN" ]]; then
   echo "[ERROR] QZ_INTERNAL_ENFORCEMENT_TOKEN is not set."

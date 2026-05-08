@@ -106,9 +106,12 @@ VITE_QZ_API_BASE="$VITE_QZ_API_BASE" \
 CONTROL_PANEL_NEXT_PORT="$CONTROL_PANEL_NEXT_PORT" \
 CUSTOMER_FRONTEND_PORT="$CUSTOMER_FRONTEND_PORT" \
 docker compose "${COMPOSE_ARGS[@]}" up -d --build \
+  kong-db \
+  kong-migrations \
   redis \
   payment-service \
   quantzen-middleware \
+  kong \
   api-gateway \
   control-plane-ui-next \
   customer-frontend
@@ -116,6 +119,7 @@ docker compose "${COMPOSE_ARGS[@]}" up -d --build \
 echo "[INFO] Waiting for services..."
 wait_for_url "Middleware health" "http://localhost:4001/healthz"
 wait_for_url "Gateway health" "http://localhost:8080/healthz"
+wait_for_url "Kong Admin" "http://localhost:8001/status"
 
 echo "[INFO] Running Kong initialization..."
 bash scripts/kong/setup.sh
