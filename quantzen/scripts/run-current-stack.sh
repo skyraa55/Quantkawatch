@@ -86,9 +86,25 @@ fi
 
 CONTROL_PANEL_NEXT_PORT="${CONTROL_PANEL_NEXT_PORT:-5176}"
 CUSTOMER_FRONTEND_PORT="${CUSTOMER_FRONTEND_PORT:-5173}"
-VITE_QZ_API_BASE="${VITE_QZ_API_BASE:-http://localhost:8080}"
+
+PUBLIC_HOST="${QZ_PUBLIC_HOST:-${PUBLIC_HOST:-}}"
+if [[ -z "$PUBLIC_HOST" ]]; then
+  IMDS_TOKEN="$(curl -fsS --max-time 1 -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 60" http://169.254.169.254/latest/api/token 2>/dev/null || true)"
+  if [[ -n "$IMDS_TOKEN" ]]; then
+    PUBLIC_HOST="$(curl -fsS --max-time 1 -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4 2>/dev/null || true)"
+  fi
+fi
+
+if [[ -n "$PUBLIC_HOST" ]]; then
+  VITE_QZ_API_BASE="${VITE_QZ_API_BASE:-http://${PUBLIC_HOST}:8080}"
+else
+  VITE_QZ_API_BASE="${VITE_QZ_API_BASE:-http://localhost:8080}"
+fi
 
 DEFAULT_CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173,http://0.0.0.0:5173,http://localhost:5174,http://127.0.0.1:5174,http://0.0.0.0:5174,http://localhost:5176,http://127.0.0.1:5176,http://0.0.0.0:5176,http://localhost:5177,http://127.0.0.1:5177,http://0.0.0.0:5177,http://localhost:5180,http://127.0.0.1:5180,http://0.0.0.0:5180,http://localhost:5199,http://127.0.0.1:5199"
+if [[ -n "$PUBLIC_HOST" ]]; then
+  DEFAULT_CORS_ORIGINS="${DEFAULT_CORS_ORIGINS},http://${PUBLIC_HOST}:${CUSTOMER_FRONTEND_PORT},http://${PUBLIC_HOST}:${CONTROL_PANEL_NEXT_PORT},http://${PUBLIC_HOST}:8080"
+fi
 EFFECTIVE_CORS_ORIGINS="${QZ_CORS_ALLOWED_ORIGINS:-$DEFAULT_CORS_ORIGINS}"
 
 echo "[INFO] Stopping old stack and removing orphans..."
@@ -133,3 +149,9 @@ echo "       Customer frontend: http://localhost:${CUSTOMER_FRONTEND_PORT}"
 echo "       Control panel:     http://localhost:${CONTROL_PANEL_NEXT_PORT}"
 echo "       API gateway:       http://localhost:8080"
 echo "       Middleware:        http://localhost:4001"
+if [[ -n "$PUBLIC_HOST" ]]; then
+  echo
+  echo "       Public customer:   http://${PUBLIC_HOST}:${CUSTOMER_FRONTEND_PORT}"
+  echo "       Public control:    http://${PUBLIC_HOST}:${CONTROL_PANEL_NEXT_PORT}"
+  echo "       Public gateway:    http://${PUBLIC_HOST}:8080"
+fi

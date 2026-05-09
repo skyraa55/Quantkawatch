@@ -5,3 +5,16 @@ pnpm-debug.log
 **/node_modules
 **/dist
 **/.DS_Store
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.sqlite
+**/*.sqlite
+coverage
+.artifacts

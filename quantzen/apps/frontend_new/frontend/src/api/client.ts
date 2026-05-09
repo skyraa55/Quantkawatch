@@ -7,7 +7,19 @@ export type ApiEnvelope<T = unknown> = {
 };
 
 type ImportMetaWithEnv = ImportMeta & { env?: Record<string, unknown> };
-const API_BASE_URL = String((import.meta as ImportMetaWithEnv).env?.VITE_API_BASE_URL ?? 'http://localhost:4001').trim().replace(/\/+$/, '');
+
+function resolveApiBaseUrl() {
+  const configured = String((import.meta as ImportMetaWithEnv).env?.VITE_API_BASE_URL ?? '').trim();
+  if (configured) return configured.replace(/\/+$/, '');
+
+  if (typeof window !== 'undefined' && window.location.hostname) {
+    return `${window.location.protocol}//${window.location.hostname}:8080`;
+  }
+
+  return 'http://localhost:8080';
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 function buildRequestId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
