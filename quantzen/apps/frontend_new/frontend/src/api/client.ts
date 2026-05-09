@@ -42,6 +42,14 @@ function extractErrorMessage(payload: unknown, fallback: string) {
   return fallback;
 }
 
+function extractErrorCode(payload: unknown, fallback: string) {
+  if (!payload || typeof payload !== 'object') return fallback;
+  const candidate = payload as { code?: unknown; error?: unknown };
+  if (typeof candidate.code === 'string' && candidate.code.trim()) return candidate.code;
+  if (typeof candidate.error === 'string' && candidate.error.trim()) return candidate.error;
+  return fallback;
+}
+
 export async function apiRequest<T = unknown>(path: string, options: RequestInit = {}): Promise<ApiEnvelope<T>> {
   const requestId = buildRequestId();
   const requestHeaders = (options.headers ?? {}) as Record<string, string>;
@@ -81,7 +89,7 @@ export async function apiRequest<T = unknown>(path: string, options: RequestInit
       success: false,
       data: null,
       error: extractErrorMessage(payload, `Request failed with status ${response.status}`),
-      code: `HTTP_${response.status}`,
+      code: extractErrorCode(payload, `HTTP_${response.status}`),
       request_id: requestId,
     };
   } catch (error) {
