@@ -39,6 +39,12 @@ const identifierLoginBodySchema = z.object({
   mpin: mpinSchema
 })
 
+const protectedMpinResetBodySchema = z.object({
+  identifier: z.string().min(1),
+  phone: z.string().min(7).max(20),
+  mpin: mpinSchema
+})
+
 export function registerDemoCustomerRoutes(app: FastifyInstance, env: AppEnv) {
   const service = new DemoCustomerService(env.QZ_DEMO_CUSTOMER_DB_PATH, { legacyDefaultPassword: "Demo@1234" })
   const attackService = new GroverMpinAttackService(service)
@@ -469,6 +475,58 @@ export function registerDemoCustomerRoutes(app: FastifyInstance, env: AppEnv) {
           request_id: String(request.id),
           code: "CUSTOMER_NOT_FOUND",
           message: "Demo customer not found"
+        })
+      }
+      throw error
+    }
+  })
+
+  app.post("/api/demo/customers/protected-mpin-reset", async (request, reply) => {
+    const parsed = protectedMpinResetBodySchema.safeParse(request.body ?? {})
+    if (!parsed.success) {
+      return reply.status(400).send({
+        request_id: String(request.id),
+        code: "INVALID_PROTECTED_MPIN_RESET",
+        message: parsed.error.issues.map((issue) => issue.message).join("; ")
+      })
+    }
+
+    const customer = await service.getCustomerByIdentifier(parsed.data.identifier)
+    if (!customer) {
+      return reply.status(404).send({
+        request_id: String(request.id),
+        code: "CUSTOMER_NOT_FOUND",
+        message: "Demo customer not found"
+      })
+    }
+
+    const submittedPhone = parsed.data.phone.replace(/\D/g, "")
+    const storedPhone = (customer.phone ?? "").replace(/\D/g, "")
+    if (!storedPhone || submittedPhone !== storedPhone) {
+      app.log.warn({ event: "DEMO_PROTECTED_MPIN_RESET_PHONE_MISMATCH", customer_id: customer.customer_id, request_id: String(request.id) })
+      return reply.status(401).send({
+        request_id: String(request.id),
+        code: "PHONE_VERIFICATION_FAILED",
+        message: "Mobile number does not match the registered customer profile."
+      })
+    }
+
+    try {
+      const result = await service.setProtectedMpin({ customerId: customer.customer_id, mpin: parsed.data.mpin })
+      app.log.info({ event: "DEMO_PROTECTED_MPIN_RESET", customer_id: customer.customer_id, request_id: String(request.id), key_ref: result.keyRef })
+      return reply.send({
+        request_id: String(request.id),
+        customerId: customer.customer_id,
+        mode: result.mode,
+        keyRef: result.keyRef,
+        pqcKeyExchangeRef: result.pqcKeyExchangeRef
+      })
+    } catch (error) {
+      if (error instanceof Error && error.message === "MPIN_PROTECTION_POLICY_DISABLED") {
+        return reply.status(409).send({
+          request_id: String(request.id),
+          code: "MPIN_PROTECTION_POLICY_DISABLED",
+          message: "Enable QuantZen MPIN protection policy before protected MPIN enrollment."
         })
       }
       throw error

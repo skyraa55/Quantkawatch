@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../layouts/AuthLayout';
 import useBankStore, { delay } from '../store/bankStore';
 import { DEMO_CREDENTIALS } from '../data/mockData';
-import { loginWithDemoMpinIdentifierAdapter } from '../api/adapters/frontendCompat';
+import { loginWithDemoMpinIdentifierAdapter, resetProtectedDemoCustomerMpinAdapter } from '../api/adapters/frontendCompat';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -12,15 +12,30 @@ export default function LoginPage() {
 
   const [mode, setMode] = useState('password');
   const [form, setForm] = useState({ customerId: '', password: '', mpin: '' });
+  const [resetForm, setResetForm] = useState({ mobile: '', mpin: '', confirmMpin: '' });
+  const [resetRequired, setResetRequired] = useState(false);
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState('');
+  const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const setField = (name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: '' }));
     setApiError('');
+    setNotice('');
+  };
+
+  const setResetField = (name, value) => {
+    const nextValue = name === 'mobile' || name.toLowerCase().includes('mpin')
+      ? value.replace(/\D/g, '').slice(0, name === 'mobile' ? 20 : 4)
+      : value;
+    setResetForm((prev) => ({ ...prev, [name]: nextValue }));
+    setErrors((prev) => ({ ...prev, [name]: '' }));
+    setApiError('');
+    setNotice('');
   };
 
   const validate = () => {
@@ -55,7 +70,16 @@ export default function LoginPage() {
     }
     setLoading(false);
 
-    if (!result.ok) { setApiError(result.message); return; }
+    if (!result.ok) {
+      if (mode === 'mpin' && result.code === 'MPIN_RESET_REQUIRED') {
+        setResetRequired(true);
+        setApiError('');
+        setNotice('QuantZen protection is now active. Your earlier MPIN was created before secure access was enabled, so please verify your mobile number and generate a protected MPIN.');
+        return;
+      }
+      setApiError(result.message);
+      return;
+    }
     if (mode === 'mpin') {
       const customerId = result.data?.customerId;
       const session = await loginWithCustomerId(customerId, form.customerId.trim());
@@ -67,6 +91,46 @@ export default function LoginPage() {
       return;
     }
     navigate('/otp', { state: { identifier: form.customerId.trim() } });
+  };
+
+  const validateReset = () => {
+    const next = {};
+    const identifier = form.customerId.trim();
+    if (!identifier) next.customerId = 'Customer ID or email is required';
+    if (!resetForm.mobile.trim()) next.mobile = 'Registered mobile number is required';
+    if (!/^\d{4}$/.test(resetForm.mpin)) next.resetMpin = 'New MPIN must be exactly 4 digits';
+    if (resetForm.confirmMpin !== resetForm.mpin) next.confirmMpin = 'MPIN confirmation does not match';
+    return next;
+  };
+
+  const handleProtectedReset = async (e) => {
+    e.preventDefault();
+    const errs = validateReset();
+    if (Object.keys(errs).length) { setErrors(errs); return; }
+
+    setResetLoading(true);
+    const reset = await resetProtectedDemoCustomerMpinAdapter(form.customerId.trim(), resetForm.mobile.trim(), resetForm.mpin);
+    if (!reset.ok) {
+      setResetLoading(false);
+      setApiError(reset.message);
+      return;
+    }
+
+    const loginResult = await loginWithDemoMpinIdentifierAdapter(form.customerId.trim(), resetForm.mpin);
+    if (!loginResult.ok) {
+      setResetLoading(false);
+      setApiError(loginResult.message || 'Protected MPIN was saved, but login needs to be retried.');
+      return;
+    }
+
+    const customerId = loginResult.data?.customerId || reset.data?.customerId;
+    const session = await loginWithCustomerId(customerId, form.customerId.trim());
+    setResetLoading(false);
+    if (!session.ok) {
+      setApiError(session.message || 'Protected MPIN saved, but session initialization failed.');
+      return;
+    }
+    navigate('/dashboard', { state: { identifier: form.customerId.trim(), customerId } });
   };
 
   return (
@@ -123,7 +187,82 @@ export default function LoginPage() {
           {apiError}
         </div>
       )}
+      {notice && (
+        <div className="mb-6 rounded-xl border border-blue-100 bg-blue-50 p-3 text-xs font-bold text-blue-700 flex items-start gap-2 leading-relaxed">
+          <span className="material-symbols-outlined text-[18px]">verified_user</span>
+          {notice}
+        </div>
+      )}
 
+      {resetRequired ? (
+        <form onSubmit={handleProtectedReset} className="space-y-5" noValidate>
+          <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 mb-1">Secure MPIN Regeneration</p>
+            <p className="text-sm font-bold text-slate-900">Protected access has been activated for this banking portal.</p>
+            <p className="mt-2 text-xs font-medium leading-relaxed text-slate-500">
+              Verify your registered mobile number and create a new 4-digit MPIN. This replaces the older vulnerable MPIN and binds the credential to the protected QuantZen flow.
+            </p>
+          </div>
+          <Field
+            label="Customer ID or Email"
+            icon="account_circle"
+            value={form.customerId}
+            onChange={(v) => setField('customerId', v)}
+            placeholder="FB-XXXX-0000 or name@email.com"
+            error={errors.customerId}
+          />
+          <Field
+            label="Registered Mobile Number"
+            icon="smartphone"
+            value={resetForm.mobile}
+            onChange={(v) => setResetField('mobile', v)}
+            placeholder="Enter registered mobile"
+            error={errors.mobile}
+          />
+          <Field
+            label="New Protected MPIN"
+            icon="dialpad"
+            type="password"
+            value={resetForm.mpin}
+            onChange={(v) => setResetField('mpin', v)}
+            placeholder="••••"
+            error={errors.resetMpin}
+          />
+          <Field
+            label="Confirm Protected MPIN"
+            icon="shield_lock"
+            type="password"
+            value={resetForm.confirmMpin}
+            onChange={(v) => setResetField('confirmMpin', v)}
+            placeholder="••••"
+            error={errors.confirmMpin}
+          />
+          <button
+            type="submit"
+            disabled={resetLoading}
+            className="brand-gradient mt-4 flex w-full items-center justify-center gap-3 rounded-2xl px-6 py-5 text-sm font-black text-white shadow-orange-lg transition-all hover:scale-[1.01] active:scale-95 disabled:opacity-60"
+          >
+            {resetLoading ? 'Generating protected MPIN...' : (
+              <>
+                Generate Protected MPIN
+                <span className="material-symbols-outlined text-[20px]">enhanced_encryption</span>
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setResetRequired(false);
+              setNotice('');
+              setApiError('');
+              setResetForm({ mobile: '', mpin: '', confirmMpin: '' });
+            }}
+            className="w-full text-center text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-primary transition"
+          >
+            Back to login
+          </button>
+        </form>
+      ) : (
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         <Field
           label="Customer ID or Email"
@@ -170,6 +309,7 @@ export default function LoginPage() {
           )}
         </button>
       </form>
+      )}
 
       <div className="mt-10 flex items-center justify-between text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
         <button type="button" className="hover:text-primary transition">Recovery</button>

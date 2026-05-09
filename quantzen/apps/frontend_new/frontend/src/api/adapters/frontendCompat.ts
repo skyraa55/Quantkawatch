@@ -184,7 +184,7 @@ export async function loginWithDemoMpinAdapter(customerId, mpin) {
 export async function loginWithDemoMpinIdentifierAdapter(identifier, mpin) {
   const envelope = await apiClient.post('/api/demo/customers/login-by-identifier', { identifier, mpin });
   if (!envelope.success) {
-    return { ok: false, message: envelope.error || 'MPIN login failed' };
+    return { ok: false, code: envelope.code, message: envelope.error || 'MPIN login failed' };
   }
   return { ok: true, data: envelope.data };
 }
@@ -201,6 +201,14 @@ export async function setProtectedDemoCustomerMpinAdapter(customerId, mpin) {
   const envelope = await apiClient.post(`/api/demo/customers/${encodeURIComponent(customerId)}/mpin/protected`, { mpin });
   if (!envelope.success) {
     return { ok: false, message: envelope.error || 'Failed to set protected MPIN' };
+  }
+  return { ok: true, data: envelope.data };
+}
+
+export async function resetProtectedDemoCustomerMpinAdapter(identifier, phone, mpin) {
+  const envelope = await apiClient.post('/api/demo/customers/protected-mpin-reset', { identifier, phone, mpin });
+  if (!envelope.success) {
+    return { ok: false, code: envelope.code, message: envelope.error || 'Failed to reset protected MPIN' };
   }
   return { ok: true, data: envelope.data };
 }
