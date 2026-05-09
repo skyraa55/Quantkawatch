@@ -23,32 +23,16 @@ export class GroverMpinAttackService {
     const startedAtMs = Date.now()
 
     const status = await this.customers.getCustomerStatus(customerId)
-    if (status.customer.mpin_status === "protected" || status.customer.mpin_status === "protected_reset_required") {
-      const completedAtMs = Date.now()
-      const completedAtIso = new Date().toISOString()
-      await this.customers.saveAttackResult({
-        customerId,
-        attackType: "GROVER_MPIN_SIMULATOR_BLOCKED",
-        guessedMpin: null,
-        success: false,
-        probability: 0,
-        iterations: 0,
-        durationMs: completedAtMs - startedAtMs,
-        sourceIp
-      })
-      return {
-        customerId,
-        targetMpinMasked: "****",
-        guessedMpin: null,
-        success: false,
-        probability: 0,
-        iterations: 0,
-        startedAt: startedAtIso,
-        completedAt: completedAtIso,
-        durationMs: completedAtMs - startedAtMs,
-        environment: "simulator",
-        notes: "CUSTOMER_PROTECTED_BY_QUANTZEN"
+    const protectionEnabled = await this.customers.isMpinProtectionEnabled()
+    if (
+      protectionEnabled ||
+      status.customer.mpin_status === "protected" ||
+      status.customer.mpin_status === "protected_reset_required"
+    ) {
+      if (status.customer.mpin_status !== "protected") {
+        await this.customers.markCustomerMpinResetRequired(customerId)
       }
+      return this.blockAttack(customerId, startedAtIso, startedAtMs, sourceIp)
     }
     const credential = await this.customers.getActiveVulnerableCredential(customerId)
     if (!credential || credential.active !== 1 || credential.mode !== "vulnerable") {
@@ -97,6 +81,39 @@ export class GroverMpinAttackService {
       durationMs: completedAtMs - startedAtMs,
       environment: "simulator",
       notes: "educational controlled demo only"
+    }
+  }
+
+  private async blockAttack(
+    customerId: string,
+    startedAtIso: string,
+    startedAtMs: number,
+    sourceIp?: string
+  ): Promise<RunAttackResult> {
+    const completedAtMs = Date.now()
+    const completedAtIso = new Date().toISOString()
+    await this.customers.saveAttackResult({
+      customerId,
+      attackType: "GROVER_MPIN_SIMULATOR_BLOCKED",
+      guessedMpin: null,
+      success: false,
+      probability: 0,
+      iterations: 0,
+      durationMs: completedAtMs - startedAtMs,
+      sourceIp
+    })
+    return {
+      customerId,
+      targetMpinMasked: "****",
+      guessedMpin: null,
+      success: false,
+      probability: 0,
+      iterations: 0,
+      startedAt: startedAtIso,
+      completedAt: completedAtIso,
+      durationMs: completedAtMs - startedAtMs,
+      environment: "simulator",
+      notes: "CUSTOMER_PROTECTED_BY_QUANTZEN"
     }
   }
 }

@@ -255,11 +255,22 @@ export class DemoCustomerService {
     if (!customer) return "missing"
     if (customer.mpin_status === "protected_reset_required") return "reset_required"
 
+    const policy = await this.getMpinProtectionPolicy()
+    if (policy.enabled && customer.mpin_status === "vulnerable") {
+      await this.markCustomerMpinResetRequired(input.customerId)
+      return "reset_required"
+    }
+
     const credential = await this.get<Pick<DemoMpinCredentialRecord, "mpin_hash" | "mpin_salt" | "mode" | "active">>(
       "SELECT mpin_hash, mpin_salt, mode, active FROM demo_mpin_credentials WHERE customer_id = ? AND active = 1 ORDER BY id DESC LIMIT 1",
       [input.customerId]
     )
     if (!credential || credential.active !== 1) return "invalid"
+
+    if (policy.enabled && credential.mode === "vulnerable") {
+      await this.markCustomerMpinResetRequired(input.customerId)
+      return "reset_required"
+    }
 
     if (credential.mode === "vulnerable") {
       const calculated = createHash("sha256").update(`${credential.mpin_salt}:${input.mpin}`).digest("hex")
@@ -322,12 +333,34 @@ export class DemoCustomerService {
     if (input.enabled) {
       await this.run("UPDATE demo_mpin_credentials SET active = 0, rotated_at = ? WHERE mode = 'vulnerable' AND active = 1", [now])
       await this.run(
-        "UPDATE demo_customers SET mpin_status = 'protected_reset_required', updated_at = ? WHERE mpin_status = 'vulnerable'",
+        `UPDATE demo_customers
+         SET mpin_status = 'protected_reset_required', updated_at = ?
+         WHERE customer_id IN (
+           SELECT DISTINCT customer_id FROM demo_mpin_credentials WHERE mode = 'vulnerable'
+         )
+         AND mpin_status != 'protected'`,
         [now]
       )
     }
 
     return this.getMpinProtectionPolicy()
+  }
+
+  async isMpinProtectionEnabled(): Promise<boolean> {
+    const policy = await this.getMpinProtectionPolicy()
+    return policy.enabled
+  }
+
+  async markCustomerMpinResetRequired(customerId: string): Promise<void> {
+    const now = nowIso()
+    await this.run("UPDATE demo_mpin_credentials SET active = 0, rotated_at = ? WHERE customer_id = ? AND mode = 'vulnerable' AND active = 1", [
+      now,
+      customerId
+    ])
+    await this.run("UPDATE demo_customers SET mpin_status = 'protected_reset_required', updated_at = ? WHERE customer_id = ? AND mpin_status != 'protected'", [
+      now,
+      customerId
+    ])
   }
 
   async setProtectedMpin(input: { customerId: string; mpin: string }) {
