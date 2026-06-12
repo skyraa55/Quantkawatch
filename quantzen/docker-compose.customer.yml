@@ -1,0 +1,12 @@
+services:
+  customer-frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend_new/frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    container_name: quantzen-customer-frontend
+    ports:
+      - "${CUSTOMER_FRONTEND_PORT:-5173}:8080"
+    depends_on:
+      - quantzen-middleware

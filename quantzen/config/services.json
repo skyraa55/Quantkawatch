@@ -1,0 +1,4625 @@
+{
+  "services": [
+    {
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "route_prefix": "/api/payment",
+      "environment": "local",
+      "protection_enabled": false,
+      "pqc_required": false,
+      "allowed_algorithms": [
+        "rsa"
+      ],
+      "required_profile": "payment-v1",
+      "channel_type": "GENERIC",
+      "policy_id": "default",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "hmac-sha256",
+        "rsa"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": false,
+        "require_user_context": true,
+        "require_session_context": true,
+        "require_device_context": true,
+        "require_step_up_for_amount_over": 50000
+      },
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-03-24T07:54:44.570Z"
+    },
+    {
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "route_prefix": "/api/netbanking/transfer",
+      "environment": "local",
+      "protection_enabled": true,
+      "pqc_required": true,
+      "allowed_algorithms": [
+        "hmac-sha256",
+        "rsa",
+        "hybrid",
+        "ml-dsa"
+      ],
+      "required_profile": "netbanking-transfer-v1",
+      "channel_type": "GENERIC",
+      "policy_id": "netbanking_strict",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "hmac-sha256",
+        "ml-dsa"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": true,
+        "require_user_context": true,
+        "require_session_context": true,
+        "require_device_context": true,
+        "require_step_up_for_amount_over": 10000
+      },
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-03-24T07:54:43.479Z"
+    },
+    {
+      "service_id": "006",
+      "service_name": "pqc",
+      "route_prefix": "/api/",
+      "environment": "local",
+      "protection_enabled": false,
+      "pqc_required": false,
+      "allowed_algorithms": [
+        "ml-dsa"
+      ],
+      "required_profile": "payment-v1",
+      "channel_type": "GENERIC",
+      "policy_id": "default",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "hmac-sha256",
+        "ml-dsa"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": false,
+        "require_user_context": false,
+        "require_session_context": false,
+        "require_device_context": false
+      },
+      "created_at": "2026-03-20T14:19:25.473Z",
+      "updated_at": "2026-04-20T11:32:42.038Z"
+    },
+    {
+      "service_id": "005",
+      "service_name": "pqc-netbanking",
+      "route_prefix": "/api/netbanking/transfer",
+      "environment": "local",
+      "protection_enabled": true,
+      "pqc_required": true,
+      "allowed_algorithms": [
+        "hybrid",
+        "ml-dsa"
+      ],
+      "required_profile": "payment-v1",
+      "channel_type": "GENERIC",
+      "policy_id": "default",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "ml-dsa",
+        "hmac-sha256"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": false,
+        "require_user_context": false,
+        "require_session_context": false,
+        "require_device_context": false
+      },
+      "created_at": "2026-03-21T05:22:27.183Z",
+      "updated_at": "2026-04-07T11:46:05.666Z"
+    },
+    {
+      "service_id": "upi-payment-service",
+      "service_name": "UPI Payment",
+      "route_prefix": "/api/upi",
+      "environment": "local",
+      "protection_enabled": true,
+      "pqc_required": false,
+      "allowed_algorithms": [
+        "hmac-sha256",
+        "rsa",
+        "hybrid",
+        "ml-dsa"
+      ],
+      "required_profile": "upi-payment-v1",
+      "channel_type": "UPI",
+      "policy_id": "default",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "hmac-sha256",
+        "ml-dsa"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": false,
+        "require_user_context": true,
+        "require_session_context": true,
+        "require_device_context": true,
+        "require_step_up_for_amount_over": 5000
+      },
+      "created_at": "2026-03-25T13:09:50.632Z",
+      "updated_at": "2026-03-27T15:05:13.237Z"
+    },
+    {
+      "service_id": "card-credit-payment-service",
+      "service_name": "Credit Card Payment",
+      "route_prefix": "/api/card/credit/pay",
+      "environment": "local",
+      "protection_enabled": true,
+      "pqc_required": true,
+      "allowed_algorithms": [
+        "ml-dsa",
+        "hybrid"
+      ],
+      "required_profile": "card-credit-v1",
+      "channel_type": "CARD_CREDIT",
+      "policy_id": "default",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "hmac-sha256",
+        "ml-dsa"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": true,
+        "require_user_context": true,
+        "require_session_context": true,
+        "require_device_context": true,
+        "require_step_up_for_amount_over": 7500
+      },
+      "created_at": "2026-03-25T13:09:50.632Z",
+      "updated_at": "2026-04-19T07:17:30.137Z"
+    },
+    {
+      "service_id": "card-debit-payment-service",
+      "service_name": "Debit Card Payment",
+      "route_prefix": "/api/card/debit/pay",
+      "environment": "local",
+      "protection_enabled": true,
+      "pqc_required": false,
+      "allowed_algorithms": [
+        "hmac-sha256",
+        "rsa",
+        "hybrid",
+        "ml-dsa"
+      ],
+      "required_profile": "card-debit-v1",
+      "channel_type": "CARD_DEBIT",
+      "policy_id": "default",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "hmac-sha256",
+        "ml-dsa"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": false,
+        "require_user_context": true,
+        "require_session_context": true,
+        "require_device_context": true,
+        "require_step_up_for_amount_over": 5000
+      },
+      "created_at": "2026-03-25T13:09:50.632Z",
+      "updated_at": "2026-03-25T13:09:50.632Z"
+    },
+    {
+      "service_id": "001",
+      "service_name": "upi_pqc",
+      "route_prefix": "/api/upi",
+      "environment": "local",
+      "protection_enabled": true,
+      "pqc_required": true,
+      "allowed_algorithms": [
+        "hmac-sha256"
+      ],
+      "required_profile": "upi-payment-v1",
+      "channel_type": "UPI",
+      "policy_id": "default",
+      "enforcement_mode": "enforce",
+      "hybrid_required_components": [
+        "hmac-sha256",
+        "ml-dsa"
+      ],
+      "authorization_requirements": {
+        "require_signed_request": true,
+        "require_pqc": false,
+        "require_user_context": true,
+        "require_session_context": true,
+        "require_device_context": true,
+        "require_step_up_for_amount_over": 10000
+      },
+      "created_at": "2026-04-19T06:08:58.946Z",
+      "updated_at": "2026-04-19T06:08:58.946Z"
+    }
+  ],
+  "history": [
+    {
+      "id": "6763a92e-98ae-42d0-8d61-9018f0798930",
+      "event_type": "service_updated",
+      "service_id": "006",
+      "service_name": "pqc",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-04-20T11:32:42.038Z",
+      "before": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-03-21T05:25:30.221Z"
+      },
+      "after": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-04-20T11:32:42.038Z"
+      }
+    },
+    {
+      "id": "1c5cc249-5732-429a-8e2b-92314dfe35bb",
+      "event_type": "service_updated",
+      "service_id": "card-credit-payment-service",
+      "service_name": "Credit Card Payment",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-04-19T07:17:30.137Z",
+      "before": {
+        "service_id": "card-credit-payment-service",
+        "service_name": "Credit Card Payment",
+        "route_prefix": "/api/card/credit/pay",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa",
+          "hybrid"
+        ],
+        "required_profile": "card-credit-v1",
+        "channel_type": "CARD_CREDIT",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 7500
+        },
+        "created_at": "2026-03-25T13:09:50.632Z",
+        "updated_at": "2026-03-25T13:09:50.632Z"
+      },
+      "after": {
+        "service_id": "card-credit-payment-service",
+        "service_name": "Credit Card Payment",
+        "route_prefix": "/api/card/credit/pay",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa",
+          "hybrid"
+        ],
+        "required_profile": "card-credit-v1",
+        "channel_type": "CARD_CREDIT",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 7500
+        },
+        "created_at": "2026-03-25T13:09:50.632Z",
+        "updated_at": "2026-04-19T07:17:30.137Z"
+      }
+    },
+    {
+      "id": "d29fa82c-6dad-4a75-8f54-251e1ca668d8",
+      "event_type": "service_created",
+      "service_id": "001",
+      "service_name": "upi_pqc",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-04-19T06:08:58.946Z",
+      "after": {
+        "service_id": "001",
+        "service_name": "upi_pqc",
+        "route_prefix": "/api/upi",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256"
+        ],
+        "required_profile": "upi-payment-v1",
+        "channel_type": "UPI",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-04-19T06:08:58.946Z",
+        "updated_at": "2026-04-19T06:08:58.946Z"
+      }
+    },
+    {
+      "id": "e2a43192-7ca0-49ea-ac42-8565328fece6",
+      "event_type": "service_updated",
+      "service_id": "005",
+      "service_name": "pqc-netbanking",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-04-07T11:46:05.666Z",
+      "before": {
+        "service_id": "005",
+        "service_name": "pqc-netbanking",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa",
+          "hybrid",
+          "hmac-sha256"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "ml-dsa",
+          "hmac-sha256"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-21T05:22:27.183Z",
+        "updated_at": "2026-04-03T09:06:19.105Z"
+      },
+      "after": {
+        "service_id": "005",
+        "service_name": "pqc-netbanking",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "ml-dsa",
+          "hmac-sha256"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-21T05:22:27.183Z",
+        "updated_at": "2026-04-07T11:46:05.666Z"
+      }
+    },
+    {
+      "id": "f5909f6d-2f97-454f-9063-c2b514c0c4ad",
+      "event_type": "service_updated",
+      "service_id": "005",
+      "service_name": "pqc-netbanking",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-04-03T09:06:19.105Z",
+      "before": {
+        "service_id": "005",
+        "service_name": "pqc-netbanking",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa",
+          "hybrid"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-21T05:22:27.183Z",
+        "updated_at": "2026-03-21T06:12:25.364Z"
+      },
+      "after": {
+        "service_id": "005",
+        "service_name": "pqc-netbanking",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa",
+          "hybrid",
+          "hmac-sha256"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "ml-dsa",
+          "hmac-sha256"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-21T05:22:27.183Z",
+        "updated_at": "2026-04-03T09:06:19.105Z"
+      }
+    },
+    {
+      "id": "ff096c96-2d97-40a8-934a-dc3717d7829a",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-24T07:54:44.570Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-24T07:54:43.474Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-24T07:54:44.570Z"
+      }
+    },
+    {
+      "id": "d9f48b7c-c2b0-4898-9cbf-896347be5fbf",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-24T07:54:43.479Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:52.711Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-24T07:54:43.479Z"
+      }
+    },
+    {
+      "id": "35c2b4b4-8e6c-453c-9d3b-724fe3bf6438",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-24T07:54:43.474Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:53.354Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-24T07:54:43.474Z"
+      }
+    },
+    {
+      "id": "c586612b-0dbf-4928-bad0-7b9d98a2a9a4",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:53.354Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:52.704Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:53.354Z"
+      }
+    },
+    {
+      "id": "2904e6ce-a0dd-4364-a5d7-ac0fb0019628",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:52.711Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:51.880Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:52.711Z"
+      }
+    },
+    {
+      "id": "e69de72e-b20e-43a9-a094-60306ea0172b",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:52.704Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:51.874Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:52.704Z"
+      }
+    },
+    {
+      "id": "1560dbdd-2fce-4efc-b707-ae85bfcd5a90",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:51.880Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:49.225Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:51.880Z"
+      }
+    },
+    {
+      "id": "fa72ad7d-a381-4995-a2b4-795e5972e6d4",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:51.874Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:50.751Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:51.874Z"
+      }
+    },
+    {
+      "id": "912f0c08-7613-44f9-8d07-c186812f18fb",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:50.751Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:49.218Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:50.751Z"
+      }
+    },
+    {
+      "id": "81b8165b-075d-47d5-bb1b-770d416c77b7",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:49.225Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:16.919Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:49.225Z"
+      }
+    },
+    {
+      "id": "ed0c34eb-3577-458f-adf6-7470747e9cc5",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T15:57:49.218Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:17.520Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T15:57:49.218Z"
+      }
+    },
+    {
+      "id": "c7a7f10a-9838-46e3-a2a4-1d9855530ac5",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:17.520Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:16.911Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:17.520Z"
+      }
+    },
+    {
+      "id": "42315c8d-45ce-4662-ab23-b6d9be261d3c",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:16.919Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:15.903Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:16.919Z"
+      }
+    },
+    {
+      "id": "cc9fcea1-1e97-4515-9acc-097e50e89da7",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:16.911Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:15.895Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:16.911Z"
+      }
+    },
+    {
+      "id": "7f40f999-40da-417d-b08a-53e1d6e2af39",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:15.903Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:12.930Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:15.903Z"
+      }
+    },
+    {
+      "id": "0da1b5e1-a750-4dd8-b8d2-89def38c3192",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:15.895Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:14.693Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:15.895Z"
+      }
+    },
+    {
+      "id": "432ebc47-2a9a-4ad4-b151-69bd0224ea89",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:14.693Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:12.920Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:14.693Z"
+      }
+    },
+    {
+      "id": "a137d43c-3e82-4f75-af96-f5bbc66e45e2",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:12.930Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:24:35.635Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": true,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 10000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:12.930Z"
+      }
+    },
+    {
+      "id": "5129d988-df94-4cca-b3a7-16c0d945184a",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T14:18:12.920Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:25:54.206Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": true,
+          "require_session_context": true,
+          "require_device_context": true,
+          "require_step_up_for_amount_over": 50000
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T14:18:12.920Z"
+      }
+    },
+    {
+      "id": "6530e945-5352-4eb7-8ee0-305847554eda",
+      "event_type": "service_updated",
+      "service_id": "005",
+      "service_name": "pqc-netbanking",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T06:12:25.364Z",
+      "before": {
+        "service_id": "005",
+        "service_name": "pqc-netbanking",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-21T05:22:27.183Z",
+        "updated_at": "2026-03-21T05:22:27.183Z"
+      },
+      "after": {
+        "service_id": "005",
+        "service_name": "pqc-netbanking",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa",
+          "hybrid"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-21T05:22:27.183Z",
+        "updated_at": "2026-03-21T06:12:25.364Z"
+      }
+    },
+    {
+      "id": "96702e2d-5587-4dc6-ad2f-97a611c5cdde",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:25:54.206Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:24:35.157Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:25:54.206Z"
+      }
+    },
+    {
+      "id": "6c1131e4-4e3d-420a-9767-0810d2932226",
+      "event_type": "service_updated",
+      "service_id": "006",
+      "service_name": "pqc",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:25:30.221Z",
+      "before": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-03-21T05:24:36.106Z"
+      },
+      "after": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-03-21T05:25:30.221Z"
+      }
+    },
+    {
+      "id": "20468c1f-5cd4-4977-b46b-14222cd5b5a0",
+      "event_type": "service_updated",
+      "service_id": "006",
+      "service_name": "pqc",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:24:36.106Z",
+      "before": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-03-21T05:24:20.396Z"
+      },
+      "after": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-03-21T05:24:36.106Z"
+      }
+    },
+    {
+      "id": "6be7be25-f612-42df-8e12-9dd82614be62",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:24:35.635Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:23:25.464Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:24:35.635Z"
+      }
+    },
+    {
+      "id": "431ace40-6b8c-43b8-84f7-0afc19d40a20",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:24:35.157Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:24:04.375Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:24:35.157Z"
+      }
+    },
+    {
+      "id": "98ee73e3-23c9-4512-abb8-825acbf99a9b",
+      "event_type": "service_updated",
+      "service_id": "006",
+      "service_name": "pqc",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:24:20.396Z",
+      "before": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-03-20T14:19:25.473Z"
+      },
+      "after": {
+        "service_id": "006",
+        "service_name": "pqc",
+        "route_prefix": "/api/",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-20T14:19:25.473Z",
+        "updated_at": "2026-03-21T05:24:20.396Z"
+      }
+    },
+    {
+      "id": "1572292c-1b6c-4e87-89e3-d604614f4ff8",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:24:04.375Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:41.841Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:24:04.375Z"
+      }
+    },
+    {
+      "id": "54410d0f-db47-465f-a9b0-0f26f057fc25",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:23:25.464Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:41.386Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": false,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-21T05:23:25.464Z"
+      }
+    },
+    {
+      "id": "b7e265ec-3090-4310-ae85-af85d6e5e1c7",
+      "event_type": "service_created",
+      "service_id": "005",
+      "service_name": "pqc-netbanking",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-21T05:22:27.183Z",
+      "after": {
+        "service_id": "005",
+        "service_name": "pqc-netbanking",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-03-21T05:22:27.183Z",
+        "updated_at": "2026-03-21T05:22:27.183Z"
+      }
+    },
+    {
+      "id": "32d0f402-580d-4a31-b907-78269db7ca40",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:41.841Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:41.379Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:41.841Z"
+      }
+    },
+    {
+      "id": "60fe3ba5-b5c3-4850-8dea-d2bfb10d2445",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:41.386Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:40.873Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:41.386Z"
+      }
+    },
+    {
+      "id": "7cfda828-9c8d-4fd1-8081-cd932164d138",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:41.379Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:40.869Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:41.379Z"
+      }
+    },
+    {
+      "id": "c5d4ea3c-f1af-4c96-a512-d9d7bca744da",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:40.873Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:32.550Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:40.873Z"
+      }
+    },
+    {
+      "id": "0cd992b5-a65c-4ff8-8a73-0031dcb9a245",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:40.869Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:33.749Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:40.869Z"
+      }
+    },
+    {
+      "id": "aac40010-4532-43e0-9b6f-0843d67cf641",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:33.749Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:32.544Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:33.749Z"
+      }
+    },
+    {
+      "id": "e46944b6-219f-4133-b083-f690c207deb0",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:32.550Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:23.372Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:32.550Z"
+      }
+    },
+    {
+      "id": "efea71d3-4b0d-4899-84b9-728b415503d0",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:40:32.544Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:24.738Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:40:32.544Z"
+      }
+    },
+    {
+      "id": "07523eb9-97fc-4e56-a039-c76b0314f3ed",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:24.738Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:23.366Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:24.738Z"
+      }
+    },
+    {
+      "id": "520652e3-de91-470a-b958-ee1bcb445149",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:23.372Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:09.760Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:23.372Z"
+      }
+    },
+    {
+      "id": "f341d04a-8b61-4e35-be18-a2515a175098",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:23.366Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:10.310Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:23.366Z"
+      }
+    },
+    {
+      "id": "238c6e49-84b1-485d-84aa-e23746ccd496",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:10.310Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:09.753Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:10.310Z"
+      }
+    },
+    {
+      "id": "47fd1af4-466a-4222-9e49-a5eef30baf5f",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:09.760Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:09.005Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:09.760Z"
+      }
+    },
+    {
+      "id": "f4443056-a88f-49cf-bb02-f8b876c7cee2",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:09.753Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:08.999Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:09.753Z"
+      }
+    },
+    {
+      "id": "75878db1-dac6-4072-87a5-e849a648be2a",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:09.005Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:50.198Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:09.005Z"
+      }
+    },
+    {
+      "id": "701a9c0d-be4e-4965-930d-90efeaa92cc4",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:38:08.999Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:50.755Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:38:08.999Z"
+      }
+    },
+    {
+      "id": "2ac0b9f3-6873-4713-a9ea-65879e76ad13",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:50.755Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:50.191Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:50.755Z"
+      }
+    },
+    {
+      "id": "4b1d28ac-069c-4b76-b190-52187f8d95ed",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:50.198Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:49.541Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:50.198Z"
+      }
+    },
+    {
+      "id": "ef3c283c-618c-4879-80a9-e7a4f29e8732",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:50.191Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:49.534Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:50.191Z"
+      }
+    },
+    {
+      "id": "dae12850-7405-4e8a-96c1-fb40e3e81b97",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:49.541Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:34.857Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:49.541Z"
+      }
+    },
+    {
+      "id": "e85edfaf-4dfa-4be8-9fa3-b8ee8e18aa0d",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:49.534Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:35.536Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:49.534Z"
+      }
+    },
+    {
+      "id": "c7928b05-129e-49cb-80a9-bc9b3b67e3f6",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:35.536Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:34.850Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "monitor",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:35.536Z"
+      }
+    },
+    {
+      "id": "45d91a90-2b5d-459e-b266-edf4a572f4c6",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:34.857Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:06.419Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:34.857Z"
+      }
+    },
+    {
+      "id": "5196053d-74b5-4100-9e54-2cd076e045c4",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:37:34.850Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:07.425Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:37:34.850Z"
+      }
+    },
+    {
+      "id": "6b465dc6-1f1a-4db6-bd2d-d4f836edaa27",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:04:07.425Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:06.414Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:07.425Z"
+      }
+    },
+    {
+      "id": "ea9d5d8a-2679-4dd3-ace1-10e3b27cbbf8",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:04:06.419Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:04.209Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:06.419Z"
+      }
+    },
+    {
+      "id": "e710b050-60a5-47d8-af22-2fa02f835104",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:04:06.414Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:05.322Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:06.414Z"
+      }
+    },
+    {
+      "id": "c1c4caac-c853-4df7-9da1-68ee146c96df",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:04:05.322Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:04.205Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:05.322Z"
+      }
+    },
+    {
+      "id": "2a9ae2ef-3421-4936-869c-318149290f37",
+      "event_type": "service_updated",
+      "service_id": "netbanking-transfer-service",
+      "service_name": "Netbanking Transfer",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:04:04.209Z",
+      "before": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T14:59:27.971Z"
+      },
+      "after": {
+        "service_id": "netbanking-transfer-service",
+        "service_name": "Netbanking Transfer",
+        "route_prefix": "/api/netbanking/transfer",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": true,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "netbanking-transfer-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "netbanking_strict",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:04.209Z"
+      }
+    },
+    {
+      "id": "90936dd4-2b6d-45fb-b1eb-9d2726872caa",
+      "event_type": "service_updated",
+      "service_id": "payment-service",
+      "service_name": "Payment Service",
+      "environment": "local",
+      "actor": "service_api",
+      "changed_at": "2026-03-20T15:04:04.205Z",
+      "before": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "rsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "ml-dsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T14:59:29.082Z"
+      },
+      "after": {
+        "service_id": "payment-service",
+        "service_name": "Payment Service",
+        "route_prefix": "/api/payment",
+        "environment": "local",
+        "protection_enabled": true,
+        "pqc_required": false,
+        "allowed_algorithms": [
+          "hmac-sha256",
+          "rsa",
+          "hybrid",
+          "ml-dsa"
+        ],
+        "required_profile": "payment-v1",
+        "channel_type": "GENERIC",
+        "policy_id": "default",
+        "enforcement_mode": "enforce",
+        "hybrid_required_components": [
+          "hmac-sha256",
+          "rsa"
+        ],
+        "authorization_requirements": {
+          "require_signed_request": true,
+          "require_pqc": false,
+          "require_user_context": false,
+          "require_session_context": false,
+          "require_device_context": false
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "updated_at": "2026-03-20T15:04:04.205Z"
+      }
+    }
+  ]
+}

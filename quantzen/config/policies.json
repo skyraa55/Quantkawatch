@@ -1,0 +1,23 @@
+{
+  "version": "1.0.3",
+  "signature_required_for_all_transactions": true,
+  "rules": [],
+  "controls": {
+    "channel": "generic",
+    "required_profile": "payment-v1",
+    "enforcement_mode": "enforce",
+    "allowed_algorithms": [
+      "hmac-sha256",
+      "rsa",
+      "ml-dsa",
+      "hybrid"
+    ],
+    "require_pqc": false,
+    "require_signed_request": true,
+    "require_user_context": true,
+    "require_session_context": true,
+    "require_device_context": true,
+    "require_step_up_for_amount_over": 10000
+  },
+  "policy_sets": {}
+}

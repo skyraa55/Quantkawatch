@@ -1,0 +1,48 @@
+{
+  "_comment": "Spec §4.3 — Honesty Sidebar config. Update as NIST/RBI guidance evolves.",
+  "nistTimeline": [
+    {
+      "year": "2024",
+      "label": "2024",
+      "status": "past",
+      "description": "NIST FIPS 203 / 204 / 205 finalised. ML-KEM, ML-DSA, SLH-DSA standardised."
+    },
+    {
+      "year": "2026",
+      "label": "2026 — Today",
+      "status": "today",
+      "description": "QuantKawach available. Banking sector PQC pilots active."
+    },
+    {
+      "year": "2030",
+      "label": "2030",
+      "status": "future",
+      "description": "NIST mandates federal agencies deprecate classical asymmetric crypto."
+    },
+    {
+      "year": "2035",
+      "label": "2035",
+      "status": "future",
+      "description": "NIST mandates full PQC migration for federal systems."
+    },
+    {
+      "year": "2037",
+      "label": "2037 — 2038",
+      "status": "future",
+      "description": "Banking infrastructure follows. RBI mandate expected in this window."
+    }
+  ],
+  "dataLifetime": {
+    "title": "Harvest-Now-Decrypt-Later Math",
+    "subtitle": "The math that convinces CFOs and CROs, not just CISOs.",
+    "rows": [
+      { "label": "Bank loan record created",       "value": "2026",          "highlight": false },
+      { "label": "Statutory retention",            "value": "+ 8 years",     "highlight": false },
+      { "label": "Recovery + litigation tail",     "value": "+ 12 years",    "highlight": false },
+      { "label": "Total confidentiality requirement", "value": "until 2046", "highlight": false },
+      { "label": "NIST CRQC threat estimate",      "value": "2030 – 2035",   "highlight": false },
+      { "label": "Years of unprotected exposure",  "value": "11 – 16 years", "highlight": true  }
+    ],
+    "footnote": "Every record encrypted today with classical asymmetric crypto is vulnerable from the moment a cryptographically relevant quantum computer (CRQC) arrives — for the remainder of its retention window. The decision is not \"is quantum real?\" — it is \"is our data lifetime longer than the quantum timeline?\""
+  }
+}

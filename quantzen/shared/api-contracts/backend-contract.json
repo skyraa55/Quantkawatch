@@ -1,0 +1,570 @@
+{
+  "generated_at": "2026-04-13",
+  "backend_scan_roots": [
+    "apps/quantzen-middleware",
+    "apps/payment-service",
+    "apps/server"
+  ],
+  "notes": [
+    "Route extraction is static from Fastify app.get/app.post/app.put/app.patch/app.delete declarations.",
+    "Compatibility routes under /api/v1/* are newly added non-invasive wrappers for frontend integration."
+  ],
+  "health_endpoints": [
+    {
+      "service": "quantzen-middleware",
+      "path": "/healthz"
+    },
+    {
+      "service": "payment-service",
+      "path": "/healthz"
+    }
+  ],
+  "routes": [
+    {
+      "service": "payment-service",
+      "method": "POST",
+      "path": "/api/card/credit/pay",
+      "source": "apps/payment-service/src/index.ts:603",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "payment-service",
+      "method": "POST",
+      "path": "/api/card/debit/pay",
+      "source": "apps/payment-service/src/index.ts:626",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "payment-service",
+      "method": "POST",
+      "path": "/api/netbanking/transfer",
+      "source": "apps/payment-service/src/index.ts:389",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "payment-service",
+      "method": "POST",
+      "path": "/api/payment",
+      "source": "apps/payment-service/src/index.ts:367",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "payment-service",
+      "method": "POST",
+      "path": "/api/upi/create",
+      "source": "apps/payment-service/src/index.ts:435",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "payment-service",
+      "method": "POST",
+      "path": "/api/upi/pay",
+      "source": "apps/payment-service/src/index.ts:412",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "payment-service",
+      "method": "GET",
+      "path": "/api/upi/status/:transactionId",
+      "source": "apps/payment-service/src/index.ts:524",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "payment-service",
+      "method": "GET",
+      "path": "/health",
+      "source": "apps/payment-service/src/index.ts:274",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "payment-service",
+      "method": "GET",
+      "path": "/healthz",
+      "source": "apps/payment-service/src/index.ts:276",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "payment-service",
+      "method": "GET",
+      "path": "/metrics",
+      "source": "apps/payment-service/src/index.ts:300",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "payment-service",
+      "method": "GET",
+      "path": "/readyz",
+      "source": "apps/payment-service/src/index.ts:282",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/audit/export",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1240",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/audit/logs",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1238",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/audit/logs/:id",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1299",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/audit/report",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1239",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/card/credit/pay",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1662",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/card/debit/pay",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1686",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/crypto/capabilities",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1254",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/devices",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:677",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/identities",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:672",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/keys",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1255",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/keys/:keyId",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1259",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "PUT",
+      "path": "/api/keys/:keyId/status",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1272",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/netbanking/transfer",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1542",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/payment",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1518",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/policies",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1338",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "PUT",
+      "path": "/api/policies",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1350",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/policies/diagnostics",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1345",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/policies/history",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1344",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/policies/rollback",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1379",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/receipts/:transactionId",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1241",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/sdk/sign",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:788",
+      "response_format": "JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/services",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1418",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/services",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1442",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "DELETE",
+      "path": "/api/services/:serviceId",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1493",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "PUT",
+      "path": "/api/services/:serviceId",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1467",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/services/history",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1422",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/services/posture",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1423",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/session/init",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:610",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/sessions",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:682",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/stepup/issue",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:746",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/stepup/prepare",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:686",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/stepup/tokens",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:784",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/transactions/:id",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1313",
+      "response_format": "Control-plane or security policy JSON object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/upi/create",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1590",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/upi/pay",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1566",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/upi/status/:transactionId",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1614",
+      "response_format": "Payment/transaction response (accepted/status/details)"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts:266",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts:289",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/v1/beneficiaries",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts:361",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/v1/bills/pay",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts:446",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/v1/bootstrap",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts:321",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/v1/cards/pay",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/v1/cards/debit/pay",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "PATCH",
+      "path": "/api/v1/cards/settings",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/v1/healthz",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts:257",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/api/v1/payments/transfer",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/v1/monitor/transactions",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/v1/monitor/report",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/v1/transactions/:id",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/v1/receipts/:transactionId",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "PATCH",
+      "path": "/api/v1/profile",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "PATCH",
+      "path": "/api/v1/security",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "source": "apps/quantzen-middleware/src/core/frontend-compat-routes.ts",
+      "response_format": "{ success, data, error, code, request_id }"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/health",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:547",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/healthz",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:554",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/internal/config/snapshot",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1066",
+      "response_format": "Internal enforcement/config callback response"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/internal/enforce",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:855",
+      "response_format": "Internal enforcement/config callback response"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/internal/transactions/executed",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1102",
+      "response_format": "Internal enforcement/config callback response"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "POST",
+      "path": "/internal/transactions/status",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:1151",
+      "response_format": "Internal enforcement/config callback response"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/metrics",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:597",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "quantzen-middleware",
+      "method": "GET",
+      "path": "/readyz",
+      "source": "apps/quantzen-middleware/src/core/build-app.ts:561",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "server",
+      "method": "POST",
+      "path": "/api/echo",
+      "source": "apps/server/src/api/routes.ts:83",
+      "response_format": "Crypto/session response payload"
+    },
+    {
+      "service": "server",
+      "method": "GET",
+      "path": "/api/health",
+      "source": "apps/server/src/api/routes.ts:32",
+      "response_format": "Service health/metrics object"
+    },
+    {
+      "service": "server",
+      "method": "POST",
+      "path": "/api/kyber-handshake",
+      "source": "apps/server/src/api/routes.ts:46",
+      "response_format": "Crypto/session response payload"
+    },
+    {
+      "service": "server",
+      "method": "GET",
+      "path": "/api/kyber-public-key",
+      "source": "apps/server/src/api/routes.ts:44",
+      "response_format": "Crypto/session response payload"
+    },
+    {
+      "service": "server",
+      "method": "POST",
+      "path": "/api/kyber-rotate",
+      "source": "apps/server/src/api/routes.ts:56",
+      "response_format": "Crypto/session response payload"
+    },
+    {
+      "service": "server",
+      "method": "POST",
+      "path": "/api/sign",
+      "source": "apps/server/src/api/routes.ts:66",
+      "response_format": "Crypto/session response payload"
+    }
+  ]
+}
