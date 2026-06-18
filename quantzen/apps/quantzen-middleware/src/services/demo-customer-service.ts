@@ -70,6 +70,7 @@ export class DemoCustomerService {
     mkdirSync(dirname(path), { recursive: true })
     const sqlite = sqlite3.verbose()
     this.db = new sqlite.Database(path)
+    this.db.configure("busyTimeout", 5000)
     this.legacyDefaultPassword = options.legacyDefaultPassword?.trim() || "Demo@1234"
     this.init()
   }

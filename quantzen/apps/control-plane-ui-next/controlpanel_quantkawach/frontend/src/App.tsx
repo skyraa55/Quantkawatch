@@ -30,6 +30,7 @@ function ProtectedRoute({ slug, children }: { slug: string; children: ReactNode 
   if (userPermissions.includes(slug)) return <>{children}</>;
   return <Navigate to="/dashboard" replace />;
  
+ 
 
 }
 

@@ -324,6 +324,26 @@ export async function fetchRecentSecurityEvents(limit = 20) {
     `/api/control/security-events/recent?limit=${encodeURIComponent(String(limit))}`
   );
 }
+export type GroverAttackResult = {
+  customerId: string;
+  targetMpinMasked: string;
+  guessedMpin: string | null;
+  success: boolean;
+  probability: number;
+  iterations: number;
+  startedAt: string;
+  completedAt: string;
+  durationMs: number;
+  environment: "simulator";
+  notes: string;
+};
+
+export async function runGroverMpinAttack(customerId: string) {
+  return request<{ request_id: string; result: GroverAttackResult }>(
+    `/api/demo/attack/grover-mpin/${encodeURIComponent(customerId)}`,
+    { method: "POST" }
+  );
+}
 
 export async function rollbackPolicyConfig(historyId: string) {
   if (!adminKey) {
